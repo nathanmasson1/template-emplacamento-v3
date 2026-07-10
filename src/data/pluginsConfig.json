@@ -17,6 +17,7 @@
     },
     "whatsappLeads": {
         "enabled": true,
+        "mode": "modal",
         "title": "Fale agora pelo WhatsApp",
         "fieldTitle": "Insira seu telefone",
         "buttonText": "Iniciar conversa",

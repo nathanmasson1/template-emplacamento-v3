@@ -4,7 +4,14 @@ import { readData } from '../../lib/readData';
 const pluginsConfig = readData('pluginsConfig.json', {}) as any;
 const site = readData('siteConfig.json', {}) as any;
 const config = pluginsConfig?.whatsappLeads || {};
-const enabled = config.enabled === true;
+const allowedModes = ['modal', 'direct-track', 'disabled'] as const;
+type WhatsAppLeadMode = typeof allowedModes[number];
+const savedMode = typeof config.mode === 'string' ? config.mode : '';
+const mode: WhatsAppLeadMode = allowedModes.includes(savedMode as WhatsAppLeadMode)
+  ? (savedMode as WhatsAppLeadMode)
+  : config.enabled === false ? 'disabled' : 'modal';
+const showModal = mode === 'modal';
+const trackClicks = mode === 'modal' || mode === 'direct-track';
 
 const title = config.title || 'Olá! Fale agora pelo WhatsApp';
 const fieldTitle = config.fieldTitle || 'Insira seu telefone';
@@ -12,7 +19,9 @@ const buttonText = config.buttonText || 'Iniciar conversa';
 const logo = config.logo || site.logo || '/favicon.svg';
 ---
 
-{enabled && (
+{trackClicks && <span id="whatsappLeadConfig" data-mode={mode} hidden></span>}
+
+{showModal && (
   <div
     class="whatsapp-lead-modal"
     id="whatsappLeadModal"
@@ -56,7 +65,7 @@ const logo = config.logo || site.logo || '/favicon.svg';
   </div>
 )}
 
-{enabled && (
+{showModal && (
 <style>
   .whatsapp-lead-modal {
     position: fixed;
@@ -241,9 +250,11 @@ const logo = config.logo || site.logo || '/favicon.svg';
 </style>
 )}
 
-{enabled && (
+{trackClicks && (
 <script is:inline>
 (function() {
+  var configEl = document.getElementById('whatsappLeadConfig');
+  var mode = configEl ? configEl.getAttribute('data-mode') || 'modal' : 'modal';
   var modal = document.getElementById('whatsappLeadModal');
   var form = document.getElementById('whatsappLeadForm');
   var phoneInput = document.getElementById('whatsappLeadPhone');
@@ -255,7 +266,8 @@ const logo = config.logo || site.logo || '/favicon.svg';
   var pendingAnchor = null;
   var lastFocused = null;
 
-  if (!modal || !form || !phoneInput || !submitBtn || !submitText || !errorEl) return;
+  if (mode !== 'modal' && mode !== 'direct-track') return;
+  if (mode === 'modal' && (!modal || !form || !phoneInput || !submitBtn || !submitText || !errorEl)) return;
 
   function getContactWhatsappUrl(href) {
     try {
@@ -297,21 +309,31 @@ const logo = config.logo || site.logo || '/favicon.svg';
   }
 
   function setError(message) {
+    if (!errorEl) return;
     errorEl.textContent = message || '';
   }
 
   function trackWhatsappInteraction(eventType, phoneDigits, href, text) {
+    var payload = JSON.stringify({
+      eventType: eventType,
+      phoneDigits: phoneDigits || '',
+      targetUrl: href || pendingHref,
+      pageUrl: window.location.href,
+      pageTitle: document.title,
+      sourceText: text || pendingText || 'WhatsApp'
+    });
+
+    if (navigator.sendBeacon) {
+      var blob = new Blob([payload], { type: 'application/json' });
+      navigator.sendBeacon('/api/whatsapp-leads', blob);
+      return;
+    }
+
     fetch('/api/whatsapp-leads', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        eventType: eventType,
-        phoneDigits: phoneDigits || '',
-        targetUrl: href || pendingHref,
-        pageUrl: window.location.href,
-        pageTitle: document.title,
-        sourceText: text || pendingText || 'WhatsApp'
-      })
+      body: payload,
+      keepalive: true
     }).catch(function() {});
   }
 
@@ -387,10 +409,17 @@ const logo = config.logo || site.logo || '/favicon.svg';
     var whatsappHref = getContactWhatsappUrl(link.getAttribute('href') || '');
     if (!whatsappHref) return;
 
+    if (mode === 'direct-track') {
+      trackWhatsappInteraction('whatsapp_button_click', '', whatsappHref, (link.textContent || '').trim());
+      return;
+    }
+
     event.preventDefault();
     trackWhatsappInteraction('whatsapp_button_click', '', whatsappHref, (link.textContent || '').trim());
     openModal(whatsappHref, (link.textContent || '').trim(), link);
   }, true);
+
+  if (mode !== 'modal') return;
 
   window.addEventListener('resize', function() {
     if (pendingAnchor && modal.classList.contains('is-open')) {

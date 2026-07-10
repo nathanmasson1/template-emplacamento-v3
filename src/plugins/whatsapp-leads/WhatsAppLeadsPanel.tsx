@@ -28,8 +28,11 @@ type ClickEvent = {
   targetUrl?: string;
 };
 
+type WhatsAppLeadMode = 'modal' | 'direct-track' | 'disabled';
+
 type PluginConfig = {
   enabled: boolean;
+  mode: WhatsAppLeadMode;
   title: string;
   fieldTitle: string;
   buttonText: string;
@@ -38,11 +41,35 @@ type PluginConfig = {
 
 const fallbackConfig: PluginConfig = {
   enabled: true,
+  mode: 'modal',
   title: 'Olá! Fale agora pelo WhatsApp',
   fieldTitle: 'Insira seu telefone',
   buttonText: 'Iniciar conversa',
   logo: '',
 };
+
+const modeOptions: Array<{ value: WhatsAppLeadMode; title: string; description: string }> = [
+  {
+    value: 'modal',
+    title: 'Modal + cliques + telefones',
+    description: 'Abre o modal antes do WhatsApp, registra o clique e salva o telefone preenchido.',
+  },
+  {
+    value: 'direct-track',
+    title: 'Sem modal + contar cliques',
+    description: 'Redireciona direto para o WhatsApp e registra o clique, sem pedir telefone.',
+  },
+  {
+    value: 'disabled',
+    title: 'Direto sem contagem',
+    description: 'Não carrega modal nem rastreamento; o link abre o WhatsApp direto.',
+  },
+];
+
+function normalizeMode(rawMode: unknown, enabled: unknown): WhatsAppLeadMode {
+  if (rawMode === 'modal' || rawMode === 'direct-track' || rawMode === 'disabled') return rawMode;
+  return enabled === false ? 'disabled' : 'modal';
+}
 
 export default function WhatsAppLeadsPanel() {
   const [config, setConfig] = useState<PluginConfig>(fallbackConfig);
@@ -63,12 +90,15 @@ export default function WhatsAppLeadsPanel() {
     ])
       .then(([configFile, leadsData]) => {
         const parsed = JSON.parse(configFile.content || '{}');
+        const savedWhatsappLeads = parsed.whatsappLeads || {};
+        const mode = normalizeMode(savedWhatsappLeads.mode, savedWhatsappLeads.enabled);
         setFullConfig(parsed);
         setConfigSha(configFile.sha || '');
         setConfig({
           ...fallbackConfig,
-          ...(parsed.whatsappLeads || {}),
-          enabled: parsed.whatsappLeads?.enabled !== false,
+          ...savedWhatsappLeads,
+          mode,
+          enabled: mode !== 'disabled',
         });
 
         if (leadsData?.error) throw new Error(leadsData.error);
@@ -118,15 +148,29 @@ export default function WhatsAppLeadsPanel() {
     setConfig(prev => ({ ...prev, [key]: value }));
   }
 
+  function updateMode(mode: WhatsAppLeadMode) {
+    setConfig(prev => ({
+      ...prev,
+      mode,
+      enabled: mode !== 'disabled',
+    }));
+  }
+
   async function saveConfig() {
     setSaving(true);
     setError('');
     triggerToast('Salvando plugin de WhatsApp...', 'progress', 30);
 
     try {
+      const mode = normalizeMode(config.mode, config.enabled);
+      const savedConfig = {
+        ...config,
+        mode,
+        enabled: mode !== 'disabled',
+      };
       const nextConfig = {
         ...fullConfig,
-        whatsappLeads: config,
+        whatsappLeads: savedConfig,
       };
 
       const result = await githubApi('write', CONFIG_PATH, {
@@ -136,6 +180,7 @@ export default function WhatsAppLeadsPanel() {
       });
 
       setFullConfig(nextConfig);
+      setConfig(savedConfig);
       setConfigSha(result.sha || configSha);
       triggerToast('Plugin de WhatsApp salvo!', 'success', 100);
     } catch (err: any) {
@@ -191,7 +236,9 @@ export default function WhatsAppLeadsPanel() {
 
   const emptyClickCount = trackedClicks.filter(click => !hasValidPhoneDigits(click.phoneDigits || click.phone)).length;
   const inputClass = 'w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all shadow-sm';
+  const modalInputClass = `${inputClass} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400 disabled:shadow-none`;
   const labelClass = 'block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ml-1';
+  const modalFieldsDisabled = config.mode !== 'modal';
 
   if (loading) {
     return (
@@ -206,23 +253,39 @@ export default function WhatsAppLeadsPanel() {
     <div className="grid gap-6 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.25fr)]">
       <section className="space-y-6">
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <button
-            type="button"
-            onClick={() => update('enabled', !config.enabled)}
-            className="flex w-full items-center justify-between gap-4 text-left"
-          >
-            <div>
-              <h2 className="font-bold text-slate-800">Modal antes do WhatsApp</h2>
-              <p className="text-sm text-slate-500 mt-1">
-                {config.enabled
-                  ? 'Ativo: links de atendimento abrem o modal, contam cliques e salvam telefones preenchidos.'
-                  : 'Desativado: os links vão direto para o WhatsApp.'}
-              </p>
-            </div>
-            <span className={`relative h-7 w-14 rounded-full transition-colors ${config.enabled ? 'bg-violet-600' : 'bg-slate-300'}`}>
-              <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${config.enabled ? 'left-8' : 'left-1'}`} />
-            </span>
-          </button>
+          <div className="mb-4">
+            <h2 className="font-bold text-slate-800">Modal antes do WhatsApp</h2>
+            <p className="text-sm text-slate-500 mt-1">Escolha como os botões de WhatsApp devem se comportar no site.</p>
+          </div>
+
+          <div className="grid gap-3">
+            {modeOptions.map(option => {
+              const active = config.mode === option.value;
+
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => updateMode(option.value)}
+                  className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-all ${
+                    active
+                      ? 'border-violet-500 bg-violet-50 ring-2 ring-violet-500/15'
+                      : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                    active ? 'border-violet-600 bg-violet-600' : 'border-slate-300 bg-white'
+                  }`}>
+                    {active && <span className="h-2 w-2 rounded-full bg-white" />}
+                  </span>
+                  <span>
+                    <strong className="block text-sm font-black text-slate-800">{option.title}</strong>
+                    <span className="mt-1 block text-xs leading-5 text-slate-500">{option.description}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
@@ -232,28 +295,32 @@ export default function WhatsAppLeadsPanel() {
             </div>
             <div>
               <h2 className="font-bold text-slate-800">Textos do modal</h2>
-              <p className="text-xs text-slate-500">Personalize o convite exibido antes do WhatsApp.</p>
+              <p className="text-xs text-slate-500">
+                {modalFieldsDisabled
+                  ? 'Usado apenas na opção Modal + cliques + telefones.'
+                  : 'Personalize o convite exibido antes do WhatsApp.'}
+              </p>
             </div>
           </div>
 
           <div>
             <label className={labelClass}>Título</label>
-            <input className={inputClass} value={config.title} onChange={event => update('title', event.target.value)} />
+            <input disabled={modalFieldsDisabled} className={modalInputClass} value={config.title} onChange={event => update('title', event.target.value)} />
           </div>
 
           <div>
             <label className={labelClass}>Texto acima do campo</label>
-            <input className={inputClass} value={config.fieldTitle} onChange={event => update('fieldTitle', event.target.value)} />
+            <input disabled={modalFieldsDisabled} className={modalInputClass} value={config.fieldTitle} onChange={event => update('fieldTitle', event.target.value)} />
           </div>
 
           <div>
             <label className={labelClass}>Texto do botão</label>
-            <input className={inputClass} value={config.buttonText} onChange={event => update('buttonText', event.target.value)} />
+            <input disabled={modalFieldsDisabled} className={modalInputClass} value={config.buttonText} onChange={event => update('buttonText', event.target.value)} />
           </div>
 
           <div>
             <label className={labelClass}>Logo do modal</label>
-            <input className={inputClass} value={config.logo} onChange={event => update('logo', event.target.value)} placeholder="/uploads/placas-rp-logo.svg" />
+            <input disabled={modalFieldsDisabled} className={modalInputClass} value={config.logo} onChange={event => update('logo', event.target.value)} placeholder="/uploads/placas-rp-logo.svg" />
             <p className="mt-2 text-xs text-slate-400">Deixe vazio para usar a logo principal do site.</p>
           </div>
         </div>
