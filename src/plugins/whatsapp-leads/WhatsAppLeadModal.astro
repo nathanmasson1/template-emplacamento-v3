@@ -17,6 +17,8 @@ const logo = config.logo || site.logo || '/favicon.svg';
     class="whatsapp-lead-modal"
     id="whatsappLeadModal"
     aria-hidden="true"
+    hidden
+    inert
     data-title={title}
     data-field-title={fieldTitle}
     data-button-text={buttonText}
@@ -25,7 +27,7 @@ const logo = config.logo || site.logo || '/favicon.svg';
     <section class="whatsapp-lead-dialog" role="dialog" aria-modal="true" aria-labelledby="whatsappLeadTitle">
       <header class="whatsapp-lead-header">
         <span class="whatsapp-lead-logo">
-          <img src={logo} alt="" />
+          <img src={logo} alt="" width="42" height="42" />
         </span>
         <strong id="whatsappLeadTitle">{title}</strong>
         <button type="button" class="whatsapp-lead-close" aria-label="Fechar" data-whatsapp-lead-close>×</button>
@@ -240,7 +242,7 @@ const logo = config.logo || site.logo || '/favicon.svg';
 )}
 
 {enabled && (
-<script>
+<script is:inline>
 (function() {
   var modal = document.getElementById('whatsappLeadModal');
   var form = document.getElementById('whatsappLeadForm');
@@ -350,6 +352,9 @@ const logo = config.logo || site.logo || '/favicon.svg';
     setError('');
     setModalPosition(anchor);
     phoneInput.value = formatPhone(localStorage.getItem('whatsapp-lead-phone') || '');
+    modal.hidden = false;
+    modal.inert = false;
+    modal.removeAttribute('inert');
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.documentElement.style.overflow = 'hidden';
@@ -359,9 +364,14 @@ const logo = config.logo || site.logo || '/favicon.svg';
   function closeModal() {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
+    modal.inert = true;
+    modal.setAttribute('inert', '');
     document.documentElement.style.overflow = '';
     setError('');
     pendingAnchor = null;
+    setTimeout(function() {
+      if (!modal.classList.contains('is-open')) modal.hidden = true;
+    }, 180);
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 
