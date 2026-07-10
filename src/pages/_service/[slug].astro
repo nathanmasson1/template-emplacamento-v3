@@ -1,0 +1,35 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetailPage from '../../components/ServiceDetailPage.astro';
+import { readData } from '../../lib/readData';
+
+const { slug } = Astro.params;
+const servicePage = readData<any>('servicos.json', {});
+const allServices = servicePage.services?.items || [];
+const service = allServices.find((item: any) => item.enabled !== false && item.slug === slug);
+
+if (!service) {
+  return Astro.redirect('/servicos');
+}
+
+const detail = service.detail || {};
+const title = detail.heroTitle || service.title;
+const description = detail.heroSubtitle || service.text;
+const image = service.image || detail.heroImage || '/images/placas-rp-hero.png';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  canonicalURL={`/${service.slug}/`}
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Serviços', url: '/servicos/' },
+    { name: service.title, url: `/${service.slug}/` },
+  ]}
+>
+  <ServiceDetailPage service={service} allServices={allServices} page={servicePage} />
+</BaseLayout>

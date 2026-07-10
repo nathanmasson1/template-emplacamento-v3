@@ -1,0 +1,446 @@
+---
+export const prerender = false;
+
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceDetailPage from '../components/ServiceDetailPage.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { isPostPublic } from '../lib/postVisibility';
+import { readData } from '../lib/readData';
+
+const { slug } = Astro.params;
+const currentServicePage = readData('servicos.json') || {};
+const authors = readData('authors.json') || [];
+const site = readData('siteConfig.json') || {};
+const pluginsConfig = readData('pluginsConfig.json') || {};
+const relatedPostsConfig = pluginsConfig?.relatedPosts || {};
+const relatedPostsEnabled = relatedPostsConfig.enabled !== false;
+const relatedPostsCount = Math.max(1, Math.min(12, Number(relatedPostsConfig.count) || 3));
+const allServices = currentServicePage.services?.items || [];
+const service = allServices.find((item: any) => item.slug === slug && item.enabled !== false);
+const allBlogPosts = service
+  ? []
+  : (await getCollection('blog', ({ data }) => isPostPublic(data)));
+const post = service
+  ? undefined
+  : allBlogPosts.find(({ id }) => id === slug);
+
+const decodeHtml = (value: string) => value
+  .replace(/&nbsp;/g, ' ')
+  .replace(/&amp;/g, '&')
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"')
+  .replace(/&#39;/g, "'")
+  .replace(/&aacute;/g, 'á')
+  .replace(/&eacute;/g, 'é')
+  .replace(/&iacute;/g, 'í')
+  .replace(/&oacute;/g, 'ó')
+  .replace(/&uacute;/g, 'ú')
+  .replace(/&atilde;/g, 'ã')
+  .replace(/&otilde;/g, 'õ')
+  .replace(/&ccedil;/g, 'ç')
+  .replace(/&Aacute;/g, 'Á')
+  .replace(/&Eacute;/g, 'É')
+  .replace(/&Iacute;/g, 'Í')
+  .replace(/&Oacute;/g, 'Ó')
+  .replace(/&Uacute;/g, 'Ú')
+  .replace(/&Atilde;/g, 'Ã')
+  .replace(/&Otilde;/g, 'Õ')
+  .replace(/&Ccedil;/g, 'Ç');
+
+const slugifyHeading = (value: string) => value
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '') || 'secao';
+
+const extractHeadingsFromHtml = (body: string) => {
+  const usedSlugs = new Map<string, number>();
+  return Array.from(body.matchAll(/<h([23])[^>]*>(.*?)<\/h\1>/gis)).map((match) => {
+    const text = decodeHtml(match[2].replace(/<[^>]+>/g, '').trim());
+    const baseSlug = slugifyHeading(text);
+    const count = usedSlugs.get(baseSlug) || 0;
+    usedSlugs.set(baseSlug, count + 1);
+    return {
+      depth: Number(match[1]),
+      slug: count ? `${baseSlug}-${count + 1}` : baseSlug,
+      text,
+    };
+  });
+};
+
+if (!service && !post) {
+  return Astro.redirect('/servicos');
+}
+
+let Content: any = null;
+let headings: any[] = [];
+let formattedDate = '';
+let authorProfile: any = null;
+let relatedPosts: any[] = [];
+let shareLinks: any[] = [];
+let postSocialImage = '/images/placas-rp-hero.png';
+if (post) {
+  ({ Content, headings } = await render(post));
+  postSocialImage = post.data.image || '/images/placas-rp-hero.png';
+  if (!Array.isArray(headings) || headings.length === 0) {
+    headings = extractHeadingsFromHtml(post.body || '');
+  }
+  formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  });
+
+  const fallbackAuthor = Array.isArray(authors)
+    ? authors.find((author: any) => author.avatar) || authors[0]
+    : null;
+
+  authorProfile = Array.isArray(authors)
+    ? authors.find((author: any) => author.id === post.data.author || author.name === post.data.author) || fallbackAuthor
+    : null;
+
+  authorProfile = authorProfile || {
+    name: post.data.author || 'Placas RP',
+    role: 'Autor',
+    avatar: '',
+    bio: '',
+  };
+
+  if (relatedPostsEnabled) {
+    const sameCategoryPosts = allBlogPosts
+      .filter((item) => item.id !== post.id && item.data.category === post.data.category)
+      .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+    const latestPosts = allBlogPosts
+      .filter((item) => item.id !== post.id && !sameCategoryPosts.some((related) => related.id === item.id))
+      .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+    relatedPosts = [...sameCategoryPosts, ...latestPosts].slice(0, relatedPostsCount);
+  }
+
+  const baseUrl = String(site.url || Astro.site || Astro.url.origin).replace(/\/$/, '');
+  const currentUrl = `${baseUrl}/${post.id}/`;
+  const encodedUrl = encodeURIComponent(currentUrl);
+  const encodedTitle = encodeURIComponent(post.data.title);
+  shareLinks = [
+    {
+      label: 'WhatsApp',
+      href: `https://wa.me/?text=${encodeURIComponent(`${post.data.title} ${currentUrl}`)}`,
+      color: '#25d366',
+      shadow: 'rgba(37,211,102,.3)',
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.1 3.5a8.3 8.3 0 0 0-7.2 12.4L3.8 20.5l4.7-1.1a8.3 8.3 0 1 0 3.6-15.9Zm0 14.8c-1.3 0-2.5-.4-3.6-1l-.3-.2-2.2.5.5-2.1-.2-.4a6.4 6.4 0 1 1 5.8 3.2Zm3.6-4.8c-.2-.1-1.1-.5-1.3-.6-.2-.1-.4-.1-.5.1l-.5.7c-.1.2-.3.2-.5.1-1.4-.7-2.3-1.5-3-2.8-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.3.1-.4l-.6-1.4c-.1-.4-.3-.4-.5-.4H9c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.6 4 3.6.6.3 1.1.4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1.1 0-.1-.2-.2-.4-.3Z"/></svg>',
+    },
+    {
+      label: 'Facebook',
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      color: '#1877f2',
+      shadow: 'rgba(24,119,242,.28)',
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 8.1h2.6V4h-3.3c-3.5 0-5.3 2.1-5.3 5.1v2.1H5.7v4.1h2.5V21h4.4v-5.7h3.3l.6-4.1h-3.9V9.5c0-.9.4-1.4 1.6-1.4Z"/></svg>',
+    },
+    {
+      label: 'LinkedIn',
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+      color: '#0a66c2',
+      shadow: 'rgba(10,102,194,.28)',
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.8 8.8H3.6V20h3.2V8.8ZM5.2 4C4.1 4 3.4 4.7 3.4 5.7s.7 1.7 1.8 1.7S7 6.7 7 5.7 6.3 4 5.2 4Zm6.8 4.8H8.8V20H12v-6.2c0-1.6.8-2.5 2-2.5 1.1 0 1.7.8 1.7 2.5V20h3.2v-6.6c0-3.2-1.7-4.8-4-4.8-1.8 0-2.6 1-3 1.7V8.8Z"/></svg>',
+    },
+    {
+      label: 'X',
+      href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+      color: '#111827',
+      shadow: 'rgba(17,24,39,.26)',
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.4 4h4.9l3.4 4.9L17 4h2.8l-5.8 6.7 6.2 9.3h-4.9l-3.8-5.6L6.7 20H3.9l6.4-7.4L4.4 4Zm3.7 2.1 8.4 11.8h1.6L9.7 6.1H8.1Z"/></svg>',
+    },
+  ];
+}
+
+const serviceDetail = service?.detail || {};
+const serviceTitle = serviceDetail.heroTitle || service?.title || '';
+const serviceDescription = serviceDetail.heroSubtitle || service?.text || '';
+const serviceImage = service?.image || serviceDetail.heroImage || '/images/placas-rp-hero.png';
+---
+
+{service ? (
+  <BaseLayout
+    title={serviceTitle}
+    description={serviceDescription}
+    image={serviceImage}
+    canonicalURL={`/${service.slug}/`}
+    breadcrumbs={[
+      { name: 'Início', url: '/' },
+      { name: 'Serviços', url: '/servicos/' },
+      { name: service.title, url: `/${service.slug}/` },
+    ]}
+  >
+    <ServiceDetailPage service={service} allServices={allServices} page={currentServicePage} />
+  </BaseLayout>
+) : post ? (
+  <BaseLayout
+    title={post.data.title}
+    description={post.data.description}
+    image={postSocialImage}
+    canonicalURL={`/${post.id}/`}
+    type="article"
+    pubDate={post.data.pubDate}
+    updatedDate={post.data.updatedDate}
+    author={authorProfile?.name || post.data.author}
+    customJsonLd={post.data.schemaJsonLd}
+    breadcrumbs={[
+      { name: 'Início', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: post.data.title, url: `/${post.id}/` },
+    ]}
+  >
+    <article class="post-page">
+      <header class="post-hero">
+        <div class="container">
+          <a class="back-link" href="/blog">Blog</a>
+          <h1>{post.data.title}</h1>
+          <p>{post.data.description}</p>
+          <div class="post-meta">
+            <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+            {post.data.category && <span>{post.data.category}</span>}
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-cover">
+          <img src={postSocialImage} alt={post.data.imageAlt || post.data.title} />
+        </div>
+      </div>
+
+      <div class="container post-content-wrap">
+        <div class="post-layout">
+          <aside class="post-sidebar" aria-label="Informacoes do artigo">
+            {post.data.showToc !== false && (
+              <section class="sidebar-card toc-card">
+                <TableOfContents headings={headings} variant="both" />
+              </section>
+            )}
+
+            <section class="sidebar-card author-card">
+              {authorProfile.avatar && <img src={authorProfile.avatar} alt={`Foto de ${authorProfile.name}`} loading="lazy" />}
+              <div>
+                <span>Autor</span>
+                <strong>{authorProfile.name}</strong>
+                {authorProfile.role && <small>{authorProfile.role}</small>}
+              </div>
+              {authorProfile.bio && <p>{authorProfile.bio}</p>}
+            </section>
+
+          </aside>
+
+          <div class="post-main">
+            <div class="post-content">
+              <Content />
+            </div>
+
+            {shareLinks.length > 0 && (
+              <section class="post-share-section" aria-label="Compartilhar artigo">
+                <span>Compartilhar nas redes sociais</span>
+                <div class="post-share-buttons">
+                  {shareLinks.map((link) => (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="nofollow noopener noreferrer"
+                      style={`--share-color: ${link.color}; --share-shadow: ${link.shadow};`}
+                      aria-label={`Compartilhar no ${link.label}`}
+                    >
+                      <span class="post-share-icon" set:html={link.icon} />
+                      <strong>{link.label}</strong>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {relatedPosts.length > 0 && (
+              <section class="post-related-section" aria-label="Posts relacionados">
+                <div class="post-related-heading">
+                  <span>Continue lendo</span>
+                  <h2>Posts relacionados</h2>
+                </div>
+                <div class="post-related-grid">
+                  {relatedPosts.map((related) => (
+                    <a class="post-related-card" href={`/${related.id}/`}>
+                      <img
+                        src={related.data.image || '/images/placas-rp-hero.png'}
+                        alt={related.data.imageAlt || related.data.title}
+                        loading="lazy"
+                      />
+                      <div>
+                        {related.data.category && <span>{related.data.category}</span>}
+                        <strong>{related.data.title}</strong>
+                        {related.data.description && <p>{related.data.description}</p>}
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+  </BaseLayout>
+) : null}
+
+<style>
+  .post-page { background: #f5f7fa; }
+  .post-hero {
+    padding: calc(var(--navbar-height) + 70px) 0 82px;
+    background:
+      linear-gradient(120deg, rgba(var(--color-primary-rgb), .96), rgba(var(--color-primary-rgb), .82)),
+      var(--color-bg-dark);
+    color: #fff;
+  }
+  .back-link { display: inline-flex; color: #d7ebff; font-size: .84rem; font-weight: 900; text-transform: uppercase; margin-bottom: 18px; }
+  .post-hero h1 { max-width: 940px; color: #fff; font-size: clamp(2.55rem, 5vw, 4rem); line-height: 1.04; margin-bottom: 20px; letter-spacing: 0; }
+  .post-hero p { max-width: 780px; color: rgba(255,255,255,.88); font-size: 1.16rem; line-height: 1.68; }
+  .post-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; color: rgba(255,255,255,.68); font-size: .9rem; font-weight: 800; text-transform: uppercase; }
+  .post-cover { margin-top: -42px; border-radius: 8px; overflow: hidden; box-shadow: 0 22px 60px rgba(0,0,0,.18); background: #f4f6f8; }
+  .post-cover img { width: 100%; max-height: 520px; object-fit: cover; }
+  .post-content-wrap { padding: 74px var(--space-xl) 104px; }
+  .post-layout { display: grid; grid-template-columns: 300px minmax(0, 860px); gap: 48px; align-items: start; justify-content: center; }
+  .post-sidebar { position: sticky; top: calc(var(--navbar-height) + 24px); display: grid; gap: 18px; }
+  .sidebar-card { border: 1px solid #e4e8ef; border-radius: 8px; background: #fff; padding: 20px; box-shadow: 0 14px 34px rgba(16,37,66,.07); }
+  .sidebar-card h2 { color: var(--color-primary-medium); font-size: .86rem; text-transform: uppercase; letter-spacing: 0; margin: 0 0 14px; }
+  .toc-card :global(.toc) { font-size: .88rem; }
+  .toc-card :global(.toc-desktop) { display: block; position: static; max-height: none; overflow: visible; }
+  .toc-card :global(.toc-mobile) { display: none; }
+  .toc-card :global(.toc-title) { color: var(--color-primary-medium); font-size: .86rem; font-weight: 900; letter-spacing: 0; margin-bottom: 12px; }
+  .toc-card :global(.toc-link) { font-size: .84rem; line-height: 1.35; padding-top: .42rem; padding-bottom: .42rem; }
+  .author-card { text-align: left; }
+  .author-card img { width: 82px; height: 82px; border-radius: 999px; object-fit: cover; border: 3px solid var(--color-primary-surface); margin-bottom: 14px; }
+  .author-card span { display: block; color: var(--color-primary-light); font-size: .72rem; font-weight: 900; text-transform: uppercase; margin-bottom: 4px; }
+  .author-card strong { display: block; color: #17233a; font-size: 1.08rem; line-height: 1.2; }
+  .author-card small { display: block; color: #687286; font-size: .84rem; margin-top: 3px; }
+  .author-card p { color: #5e697b; font-size: .88rem; line-height: 1.58; margin: 14px 0 0; }
+  .post-main { min-width: 0; }
+  .post-content {
+    min-width: 0;
+    border: 1px solid #e4e8ef;
+    border-radius: 8px;
+    background: #fff;
+    padding: clamp(28px, 5vw, 54px);
+    color: #303030;
+    font-size: 1.08rem;
+    line-height: 1.82;
+    box-shadow: 0 18px 48px rgba(16,37,66,.08);
+  }
+  .post-content :global(h1:first-child) { display: none; }
+  .post-content :global(h2) { color: #152033; font-size: 2rem; line-height: 1.16; margin: 2.1em 0 .65em; }
+  .post-content :global(h3) { color: var(--color-primary-medium); font-size: 1.45rem; line-height: 1.22; margin: 1.75em 0 .6em; }
+  .post-content :global(p) { margin: 0 0 1.2em; }
+  .post-content :global(ul), .post-content :global(ol) { list-style: revert; padding-left: 1.4rem; margin: 0 0 1.2em; }
+  .post-content :global(li) { margin-bottom: .45em; }
+  .post-content :global(a) { font-weight: 800; border-bottom: 3px solid var(--color-primary); }
+  .post-share-section {
+    margin-top: 24px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #fff;
+    padding: 24px;
+    box-shadow: 0 18px 48px rgba(16,37,66,.08);
+  }
+  .post-share-section > span {
+    display: block;
+    color: var(--color-primary-light);
+    font-size: .76rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    margin-bottom: 14px;
+  }
+  .post-share-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .post-share-buttons a {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 8px;
+    background: var(--share-color);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    box-shadow: 0 12px 24px var(--share-shadow);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .post-share-buttons a:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px var(--share-shadow);
+    filter: saturate(1.1) brightness(1.04);
+  }
+  .post-share-icon {
+    width: 19px;
+    height: 19px;
+    display: inline-grid;
+    place-items: center;
+    color: #fff;
+    line-height: 0;
+    flex: 0 0 19px;
+  }
+  .post-share-icon :global(svg) {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: currentColor;
+  }
+  .post-share-icon :global(path) {
+    fill: currentColor;
+  }
+  .post-related-section { margin-top: 34px; border: 1px solid #dce5ef; border-radius: 8px; background: #fff; padding: 28px; box-shadow: 0 18px 48px rgba(16,37,66,.08); }
+  .post-related-heading { margin-bottom: 22px; }
+  .post-related-heading span { display: block; color: var(--color-primary-light); font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0; margin-bottom: 7px; }
+  .post-related-heading h2 { color: #152033; font-size: clamp(1.8rem, 3vw, 2.35rem); line-height: 1.08; margin: 0; }
+  .post-related-grid { display: grid; gap: 14px; }
+  .post-related-card { display: grid; grid-template-columns: 210px minmax(0, 1fr); overflow: hidden; border-radius: 8px; border: 1px solid #e4e8ef; background: #f8fbff; color: inherit; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .post-related-card:hover { transform: translateY(-3px); border-color: #b8d8f8; box-shadow: 0 16px 36px rgba(16,37,66,.12); }
+  .post-related-card img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; background: #f4f6f8; }
+  .post-related-card div { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 22px; }
+  .post-related-card span { color: var(--color-primary-light); font-size: .72rem; font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
+  .post-related-card strong { color: #17233a; font-size: 1.12rem; line-height: 1.26; }
+  .post-related-card p { color: #687286; font-size: .9rem; line-height: 1.55; margin: 10px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .post-related-card:hover strong { color: var(--color-primary); }
+  @media (max-width: 1080px) {
+    .post-layout { grid-template-columns: 1fr; gap: 34px; }
+    .post-sidebar, .post-main { display: contents; }
+    .toc-card { order: 1; }
+    .post-content { order: 2; }
+    .author-card { order: 3; }
+    .post-share-section { order: 4; }
+    .post-related-section { order: 5; }
+    .toc-card :global(.toc-desktop) { display: none; }
+    .toc-card :global(.toc-mobile) { display: block; margin-bottom: 0; background: transparent; border: 0; border-radius: 0; }
+  }
+  @media (max-width: 720px) {
+    .post-hero { padding: calc(var(--navbar-height) + 46px) 0 56px; }
+    .post-hero h1 { font-size: 2.3rem; }
+    .post-content-wrap { padding-top: 54px; }
+    .post-share-section { margin-top: 20px; padding: 20px; }
+    .post-share-buttons { grid-template-columns: 1fr 1fr; }
+    .post-related-section { margin-top: 28px; padding: 20px; }
+    .post-related-card { grid-template-columns: 1fr; }
+    .post-related-card img { min-height: 190px; aspect-ratio: 16 / 9; }
+  }
+</style>
+
+<script>
+  const postHeadings = document.querySelectorAll('.post-content h2, .post-content h3');
+  const tocHeadingLinks = document.querySelectorAll('.toc-card .toc-link[data-heading]');
+
+  postHeadings.forEach((heading, index) => {
+    const targetId = tocHeadingLinks[index]?.getAttribute('data-heading');
+    if (targetId && !heading.id) heading.id = targetId;
+  });
+</script>

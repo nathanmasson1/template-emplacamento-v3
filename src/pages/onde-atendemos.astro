@@ -1,0 +1,617 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { readData } from '../lib/readData';
+import { getNeighborhoodPages, getNeighborhoodPagesConfig } from '../lib/neighborhoodPages';
+import { getBusinessSchemaType } from '../lib/businessSchema';
+import { buildWhatsappHref } from '../lib/whatsapp';
+
+type AreaItem = { name: string; description: string };
+
+const page = readData('ondeAtendemos.json') || {};
+const site = readData('siteConfig.json') || {};
+const pluginsConfig = readData('pluginsConfig.json') || {};
+const businessSchemaType = getBusinessSchemaType(pluginsConfig);
+const seo = page.seo || {};
+const hero = page.hero || {};
+const intro = page.intro || {};
+const areas = page.areas || {};
+const disk = page.disk || {};
+const contact = page.contact || {};
+const areaItems: AreaItem[] = Array.isArray(areas.items) ? areas.items : [];
+const neighborhoodUrlByName = new Map(
+  getNeighborhoodPages().map((item) => [item.name.toLocaleLowerCase('pt-BR'), item.url])
+);
+const introParagraphs: string[] = Array.isArray(intro.paragraphs) ? intro.paragraphs : [];
+const contactParagraphs: string[] = Array.isArray(contact.paragraphs) ? contact.paragraphs : [];
+const phone = site.contact?.phone || site.phone || '';
+const phoneDigits = String(phone).replace(/\D/g, '');
+const whatsappHref = buildWhatsappHref(site.contact || { phone });
+const neighborhoodPagesEnabled = getNeighborhoodPagesConfig().enabled;
+
+const serviceAreaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: seo.title || 'Onde Atendemos',
+  description: seo.description || 'Áreas atendidas para placas veiculares em Ribeirão Preto.',
+  provider: {
+    '@type': businessSchemaType,
+    name: site.name || 'Placas RP',
+    telephone: phone,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Ribeirao Preto',
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    },
+  },
+  areaServed: areaItems.map((item) => ({
+    '@type': 'Place',
+    name: item.name,
+  })),
+};
+---
+
+<BaseLayout
+  title={seo.title || 'Onde Atendemos'}
+  description={seo.description || 'Áreas atendidas para placas veiculares em Ribeirão Preto.'}
+  image={seo.image || hero.image || '/images/placas-rp-hero.png'}
+  canonicalURL="/onde-atendemos/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Onde Atendemos', url: '/onde-atendemos/' },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceAreaSchema)} />
+
+  <section class="areas-hero">
+    <div class="areas-hero-bg" aria-hidden="true">
+      {hero.image && <img src={hero.image} alt="" />}
+    </div>
+    <div class="areas-hero-overlay" aria-hidden="true"></div>
+    <div class="container areas-hero-inner">
+      <div class="areas-hero-copy">
+        {hero.label && <span class="areas-kicker">{hero.label}</span>}
+        <h1>{hero.title}</h1>
+        {hero.subtitle && <p>{hero.subtitle}</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="areas-content-section">
+    <div class="container areas-main-grid">
+      <article class="areas-copy">
+        {introParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {intro.closingText && (
+          <p>
+            {intro.closingLinkHref && intro.closingLinkText ? (
+              <>
+                <a href={intro.closingLinkHref}>{intro.closingLinkText}</a>
+                {' '}
+                {intro.closingText.replace(intro.closingLinkText, '').trim()}
+              </>
+            ) : intro.closingText}
+          </p>
+        )}
+      </article>
+
+      <aside class="areas-summary">
+        <span>{areaItems.length}</span>
+        <strong>bairros listados</strong>
+        <p>Confirme disponibilidade para seu endereço pelo WhatsApp.</p>
+      </aside>
+    </div>
+
+    <div class="container">
+      {areas.title && <h2 class="areas-list-title">{areas.title}</h2>}
+      <div class="neighborhood-grid">
+        {areaItems.map((item) => {
+          const neighborhoodUrl = neighborhoodUrlByName.get(item.name.toLocaleLowerCase('pt-BR')) || '/onde-atendemos';
+
+          return (
+            <article class="neighborhood-card">
+              <h3>
+                {neighborhoodPagesEnabled ? (
+                  <a href={neighborhoodUrl}>{item.name}</a>
+                ) : (
+                  item.name
+                )}
+              </h3>
+              <p>{item.description}</p>
+              {neighborhoodPagesEnabled ? (
+                <a class="neighborhood-card-link" href={neighborhoodUrl}>Saiba Mais</a>
+              ) : (
+                <span class="neighborhood-card-link">Saiba Mais</span>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="disk-band">
+    <div class="container disk-box">
+      <div class="disk-icon" aria-hidden="true">{disk.iconText || '24h'}</div>
+      <div class="disk-copy">
+        {disk.label && <p>{disk.label}</p>}
+        {disk.title && <h2>{disk.title}</h2>}
+        {disk.text && <span>{disk.text}</span>}
+      </div>
+      <div class="disk-actions">
+        {disk.buttonText && whatsappHref && (
+          <a class="whatsapp-button" href={whatsappHref} target="_blank" rel="nofollow noopener noreferrer">
+            <svg class="whatsapp-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.9 11.9 0 0 0 12.06 0C5.5 0 .18 5.31.18 11.87c0 2.09.55 4.14 1.59 5.94L.08 24l6.34-1.66a11.9 11.9 0 0 0 5.64 1.43h.01c6.55 0 11.88-5.32 11.88-11.88 0-3.17-1.23-6.15-3.43-8.41ZM12.07 21.77h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.22-3.76.99 1-3.67-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.42-.07-.12-.27-.19-.57-.34Z" fill="currentColor"/>
+            </svg>
+            {disk.buttonText}
+          </a>
+        )}
+        {phone && <a class="phone-button" href={`tel:${phoneDigits}`}>{phone}</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-area" id="contato">
+    <div class="container contact-area-grid">
+      <div class="contact-image">
+        {contact.image && <img src={contact.image} alt={contact.imageAlt || ''} loading="lazy" />}
+      </div>
+      <div class="contact-copy">
+        {contact.label && <span class="areas-kicker">{contact.label}</span>}
+        {contact.title && <h2>{contact.title}</h2>}
+        {contactParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+
+        <div class="contact-methods">
+          <div>
+            {contact.emailLabel && <strong>{contact.emailLabel}</strong>}
+            {contact.emailText && <p>{contact.emailText}</p>}
+            {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+            {contact.emailNote && <small>{contact.emailNote}</small>}
+          </div>
+          <div>
+            {contact.phoneLabel && <strong>{contact.phoneLabel}</strong>}
+            {phone && <a href={`tel:${phoneDigits}`}>{phone}</a>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(body) {
+    background: #fff;
+  }
+
+  .areas-hero {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--navbar-height) + 54px) 0 72px;
+    overflow: hidden;
+    background: var(--color-bg-dark);
+  }
+
+  .areas-hero-bg,
+  .areas-hero-bg img,
+  .areas-hero-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .areas-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .areas-hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(var(--color-dark-rgb), 0.92), rgba(var(--color-dark-rgb), 0.7) 52%, rgba(var(--color-dark-rgb), 0.26)),
+      linear-gradient(0deg, rgba(var(--color-dark-rgb), 0.42), rgba(var(--color-dark-rgb), 0.08));
+  }
+
+  .areas-hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .areas-hero-copy {
+    max-width: 780px;
+    color: #fff;
+  }
+
+  .areas-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary-light);
+    font-size: 0.82rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    margin-bottom: 16px;
+  }
+
+  .areas-kicker::before {
+    content: '';
+    width: 28px;
+    height: 3px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .areas-hero h1 {
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 3.7rem;
+    line-height: 1.05;
+    letter-spacing: 0;
+    margin-bottom: 18px;
+  }
+
+  .areas-hero p {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.18rem;
+    line-height: 1.7;
+    max-width: 680px;
+  }
+
+  .areas-content-section {
+    padding: 82px 0 94px;
+    background: #fff;
+  }
+
+  .areas-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 42px;
+    align-items: start;
+    margin-bottom: 54px;
+  }
+
+  .areas-copy {
+    max-width: 820px;
+  }
+
+  .areas-copy p {
+    color: #5e697b;
+    font-size: 1.08rem;
+    line-height: 1.82;
+  }
+
+  .areas-copy p + p {
+    margin-top: 18px;
+  }
+
+  .areas-copy a {
+    color: var(--color-primary);
+    font-weight: 900;
+    border-bottom: 3px solid var(--color-primary-lighter);
+  }
+
+  .areas-summary {
+    border-radius: 8px;
+    background: var(--color-primary-surface);
+    border: 1px solid var(--color-primary-surface);
+    padding: 28px;
+    position: sticky;
+    top: calc(var(--navbar-height) + 24px);
+  }
+
+  .areas-summary span {
+    display: block;
+    color: var(--color-primary);
+    font-size: 3rem;
+    line-height: 1;
+    font-weight: 900;
+  }
+
+  .areas-summary strong {
+    display: block;
+    color: var(--color-primary-medium);
+    font-size: 1.05rem;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .areas-summary p {
+    color: #5e697b;
+    line-height: 1.65;
+    margin-top: 12px;
+  }
+
+  .areas-list-title {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    line-height: 1.16;
+    letter-spacing: 0;
+    margin-bottom: 26px;
+    color: #152033;
+  }
+
+  .neighborhood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .neighborhood-card {
+    min-height: 178px;
+    border-radius: 8px;
+    border: 1px solid #e4e8ef;
+    background: #fff;
+    padding: 24px;
+    box-shadow: 0 18px 42px rgba(16, 37, 66, 0.08);
+  }
+
+  .neighborhood-card h3 {
+    color: var(--color-primary-medium);
+    font-size: 1.22rem;
+    letter-spacing: 0;
+    margin-bottom: 10px;
+  }
+
+  .neighborhood-card h3 a {
+    color: inherit;
+    border-bottom: 3px solid transparent;
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .neighborhood-card h3 a:hover {
+    color: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+  }
+
+  .neighborhood-card p {
+    color: #697386;
+    line-height: 1.7;
+  }
+
+  .neighborhood-card-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 18px;
+    color: var(--color-primary);
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: color 180ms ease;
+  }
+
+  a.neighborhood-card-link:hover {
+    color: var(--color-primary-light);
+  }
+
+  .disk-band {
+    padding: 72px 0;
+    background: var(--color-primary-surface);
+  }
+
+  .disk-box {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: center;
+    border-radius: 8px;
+    background: linear-gradient(120deg, var(--color-primary-medium), var(--color-primary-light));
+    padding: 34px;
+    box-shadow: 0 22px 55px rgba(var(--color-primary-rgb), 0.22);
+  }
+
+  .disk-icon {
+    width: 82px;
+    height: 82px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--color-primary);
+    font-weight: 900;
+    font-size: 1.12rem;
+  }
+
+  .disk-copy p {
+    color: var(--color-primary-lighter);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .disk-copy h2 {
+    font-family: var(--font-heading);
+    color: #fff;
+    font-size: 2.15rem;
+    line-height: 1.12;
+    letter-spacing: 0;
+    margin-bottom: 8px;
+  }
+
+  .disk-copy span {
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.65;
+  }
+
+  .disk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .whatsapp-button,
+  .phone-button {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    padding: 0 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .whatsapp-button {
+    background: var(--color-accent);
+    color: #fff;
+    gap: 9px;
+  }
+
+  .whatsapp-button:hover {
+    background: var(--color-accent-dark);
+    color: #fff;
+  }
+
+  .phone-button {
+    background: #fff;
+    color: var(--color-primary);
+  }
+
+  .contact-area {
+    padding: 92px 0 104px;
+    background: var(--color-bg-dark);
+  }
+
+  .contact-area-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.88fr) minmax(0, 1.12fr);
+    gap: 46px;
+    align-items: center;
+  }
+
+  .contact-image {
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 420px;
+    background: var(--color-bg-dark-card);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
+  }
+
+  .contact-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+  }
+
+  .contact-copy h2 {
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 2.55rem;
+    line-height: 1.14;
+    letter-spacing: 0;
+    margin-bottom: 16px;
+  }
+
+  .contact-copy > p {
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 1.06rem;
+    line-height: 1.75;
+  }
+
+  .contact-copy > p + p {
+    margin-top: 12px;
+  }
+
+  .contact-methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .contact-methods > div {
+    border-radius: 8px;
+    background: #fff;
+    padding: 24px;
+  }
+
+  .contact-methods strong {
+    display: block;
+    color: var(--color-primary-medium);
+    font-size: 1rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .contact-methods p,
+  .contact-methods small {
+    display: block;
+    color: #697386;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .contact-methods a {
+    display: inline-block;
+    color: var(--color-primary);
+    font-weight: 900;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 1024px) {
+    .areas-main-grid,
+    .contact-area-grid,
+    .disk-box {
+      grid-template-columns: 1fr;
+    }
+
+    .areas-summary {
+      position: static;
+    }
+
+    .neighborhood-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .disk-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .areas-hero {
+      min-height: 390px;
+      padding: calc(var(--navbar-height) + 38px) 0 54px;
+    }
+
+    .areas-hero h1 {
+      font-size: 2.45rem;
+    }
+
+    .areas-hero p,
+    .areas-copy p {
+      font-size: 1rem;
+    }
+
+    .areas-content-section,
+    .disk-band,
+    .contact-area {
+      padding: 64px 0;
+    }
+
+    .neighborhood-grid,
+    .contact-methods {
+      grid-template-columns: 1fr;
+    }
+
+    .disk-box,
+    .neighborhood-card,
+    .contact-methods > div {
+      padding: 24px;
+    }
+
+    .disk-copy h2,
+    .contact-copy h2 {
+      font-size: 2rem;
+    }
+
+    .whatsapp-button,
+    .phone-button {
+      width: 100%;
+    }
+  }
+</style>

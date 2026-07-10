@@ -1,0 +1,86 @@
+{
+  "seo": {
+    "title": "Onde atendemos",
+    "description": "Atendimento para placas veiculares padrão Mercosul em Ribeirão Preto - SP e principais regiões da cidade.",
+    "image": "/images/placas-rp-hero.jpg"
+  },
+  "hero": {
+    "label": "Onde atendemos",
+    "title": "Placas veiculares em Ribeirão Preto",
+    "subtitle": "Atendimento local para motoristas, empresas e veículos em diferentes regiões de Ribeirão Preto.",
+    "image": "/images/placas-rp-hero.jpg",
+    "imageAlt": "Placas RP em Ribeirão Preto"
+  },
+  "intro": {
+    "paragraphs": [
+      "A Placas RP atende solicitações de placas veiculares padrão Mercosul em Ribeirão Preto - SP.",
+      "Informe seu bairro pelo WhatsApp para confirmar disponibilidade, documentos necessários e a melhor forma de atendimento.",
+      "O objetivo é orientar o motorista com clareza e agilizar o processo sempre que possível."
+    ],
+    "closingText": "Entre em contato agora, informe seu bairro e solicite atendimento para sua placa veicular.",
+    "closingLinkText": "Entre em contato",
+    "closingLinkHref": "/contato"
+  },
+  "areas": {
+    "title": "Regiões atendidas",
+    "items": [
+      {
+        "name": "Centro",
+        "description": "Atendimento para placas veiculares na região central de Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Paulista",
+        "description": "Orientação para placa Mercosul, segunda via e troca de padrão no Jardim Paulista."
+      },
+      {
+        "name": "Campos Elíseos",
+        "description": "Atendimento para motoristas e empresas nos Campos Elíseos e região."
+      },
+      {
+        "name": "Vila Tibério",
+        "description": "Suporte para placas de carro, moto e utilitários na Vila Tibério."
+      },
+      {
+        "name": "Ipiranga",
+        "description": "Atendimento para solicitações de emplacamento e segunda via no Ipiranga."
+      },
+      {
+        "name": "Ribeirânia",
+        "description": "Orientação para placas Mercosul na Ribeirânia e bairros próximos."
+      },
+      {
+        "name": "Jardim Irajá",
+        "description": "Atendimento local para placas veiculares no Jardim Irajá."
+      },
+      {
+        "name": "Bonfim Paulista",
+        "description": "Disponibilidade para atendimento em Bonfim Paulista mediante confirmação prévia."
+      }
+    ]
+  },
+  "disk": {
+    "iconText": "RP",
+    "label": "Atendimento",
+    "title": "Solicite orientação pelo WhatsApp.",
+    "text": "Informe seu bairro, tipo do veículo e serviço desejado.",
+    "buttonText": "Fale conosco",
+    "buttonHref": "https://wa.me/5516999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20Placas%20RP%20e%20preciso%20de%20atendimento%20para%20placa%20veicular%20padr%C3%A3o%20Mercosul%20em%20Ribeir%C3%A3o%20Preto.",
+    "phone": "(16) 99999-9999"
+  },
+  "contact": {
+    "image": "/images/placas-rp-atendimento.jpg",
+    "imageAlt": "Contato para placas veiculares em Ribeirão Preto",
+    "label": "Entre em contato",
+    "title": "Quer confirmar atendimento na sua região?",
+    "paragraphs": [
+      "Envie uma mensagem informando bairro, tipo do veículo e serviço necessário.",
+      "A equipe retorna com orientação sobre disponibilidade e próximos passos."
+    ],
+    "emailLabel": "E-mail",
+    "emailText": "Fale com a nossa equipe por e-mail.",
+    "email": "contato@placasrp.com.br",
+    "emailNote": "Responderemos o mais rápido possível.",
+    "phoneLabel": "Telefone",
+    "phone": "(16) 99999-9999"
+  }
+}

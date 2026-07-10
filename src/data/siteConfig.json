@@ -1,0 +1,50 @@
+{
+  "name": "Placas RP",
+  "description": "Empresa local de emplacamento Mercosul e placas veiculares em Ribeirão Preto - SP.",
+  "topbarText": "Emplacamento Mercosul em Ribeirão Preto - SP",
+  "url": "https://placasrp.com.br",
+  "author": "Placas RP",
+  "language": "pt-BR",
+  "logo": "/uploads/placas-rp-logo.svg",
+  "footerLogo": "/uploads/placas-rp-footer-logo.svg",
+  "favicon": "/favicon.svg",
+  "logoMark": "RP",
+  "ctaText": "Solicitar atendimento",
+  "ctaHref": "https://wa.me/5516999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20Placas%20RP%20e%20preciso%20de%20atendimento%20para%20placa%20veicular%20padr%C3%A3o%20Mercosul%20em%20Ribeir%C3%A3o%20Preto.",
+  "theme": {
+    "primary": "#0b4fa3",
+    "accent": "#17c964",
+    "font": "outfit",
+    "dark": "#071526"
+  },
+  "social": {
+    "instagram": "",
+    "twitter": "",
+    "facebook": "",
+    "pinterest": "",
+    "youtube": "",
+    "linkedin": "",
+    "github": ""
+  },
+  "contact": {
+    "email": "contato@placasrp.com.br",
+    "phone": "(16) 98110-8387",
+    "whatsapp": "(16) 98110-8387",
+    "address": "Ribeirão Preto - SP",
+    "name": "Placas RP",
+    "whatsappMessage": "Olá! Vim pelo site Placas RP e preciso de atendimento para placa veicular padrão Mercosul em Ribeirão Preto."
+  },
+  "phone": "(16) 99999-9999",
+  "address": "Ribeirão Preto - SP",
+  "ai": {
+    "openaiKey": ""
+  },
+  "footer": {
+    "description": "Emplacamento Mercosul e placas veiculares em Ribeirão Preto - SP.",
+    "copyright": "Placas RP"
+  },
+  "seo": {
+    "title": "Placas RP - Emplacamento Mercosul em Ribeirão Preto",
+    "description": "Placas RP: atendimento local para emplacamento Mercosul, segunda via e placas veiculares em Ribeirão Preto - SP."
+  }
+}

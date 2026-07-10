@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { isPostPublic } from '../../lib/postVisibility';
+
+const posts = (await getCollection('blog', ({ data }) => isPostPublic(data)))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="Blog"
+  description="Conteúdos, dicas e guias sobre placas veiculares, emplacamento Mercosul e atendimento em Ribeirão Preto."
+  image="/images/placas-rp-hero.png"
+  canonicalURL="/blog/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Blog', url: '/blog/' },
+  ]}
+>
+  <section class="blog-hero">
+    <div class="container">
+      <span class="blog-kicker">Blog</span>
+      <h1>Conteúdos e dicas</h1>
+      <p>Artigos sobre placas veiculares, documentos, segunda via e emplacamento Mercosul em Ribeirão Preto.</p>
+    </div>
+  </section>
+
+  <section class="blog-list-section">
+    <div class="container">
+      {posts.length > 0 ? (
+        <div class="posts-grid">
+          {posts.map((post) => (
+            <PostCard
+              title={post.data.title}
+              description={post.data.description}
+              pubDate={post.data.pubDate}
+              image={post.data.image}
+              imageAlt={post.data.imageAlt}
+              category={post.data.category}
+              slug={post.id}
+              rating={post.data.rating}
+              badge={post.data.badge}
+              priceRange={post.data.priceRange}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <h2>Nenhum artigo publicado ainda</h2>
+          <p>Quando houver posts publicados, eles aparecerão aqui automaticamente.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-hero {
+    padding: calc(var(--navbar-height) + 70px) 0 76px;
+    background:
+      linear-gradient(120deg, rgba(var(--color-primary-rgb), 0.96), rgba(var(--color-primary-rgb), 0.82)),
+      var(--color-primary);
+    color: #fff;
+  }
+
+  .blog-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary-lighter);
+    font-size: 0.82rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    margin-bottom: 16px;
+  }
+
+  .blog-kicker::before {
+    content: '';
+    width: 28px;
+    height: 3px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .blog-hero h1 {
+    color: #fff;
+    font-size: 3.7rem;
+    line-height: 1.05;
+    letter-spacing: 0;
+    margin-bottom: 18px;
+  }
+
+  .blog-hero p {
+    max-width: 680px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.16rem;
+    line-height: 1.72;
+  }
+
+  .blog-list-section {
+    padding: 84px 0 96px;
+    background: #f5f7fa;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .empty-state {
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #e4e8ef;
+    padding: 42px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(16, 37, 66, 0.08);
+  }
+
+  .empty-state h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .empty-state p {
+    color: #687286;
+  }
+
+  @media (max-width: 1024px) {
+    .posts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .blog-hero {
+      padding: calc(var(--navbar-height) + 46px) 0 58px;
+    }
+
+    .blog-hero h1 {
+      font-size: 2.45rem;
+    }
+
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

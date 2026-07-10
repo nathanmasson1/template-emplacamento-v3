@@ -1,0 +1,60 @@
+{
+  "seo": {
+    "title": "Contato",
+    "description": "Entre em contato com a Placas RP para atendimento de placas veiculares padrão Mercosul em Ribeirão Preto - SP.",
+    "image": "/images/placas-rp-atendimento.jpg"
+  },
+  "hero": {
+    "label": "Contato",
+    "title": "Fale com a Placas RP",
+    "subtitle": "Solicite atendimento para placa Mercosul, segunda via ou orientação documental em Ribeirão Preto.",
+    "image": "/images/placas-rp-hero.jpg",
+    "imageAlt": "Contato Placas RP"
+  },
+  "content": {
+    "paragraphs": [
+      "Conte para nossa equipe qual é o tipo do veículo e o serviço que você precisa: placa para carro, moto, utilitário, segunda via, troca para padrão Mercosul ou emplacamento 0 km.",
+      "Com essas informações, conseguimos orientar melhor sobre documentos, disponibilidade e próximos passos."
+    ]
+  },
+  "methods": [
+    {
+      "title": "WhatsApp",
+      "text": "Canal mais rápido para solicitar orientação.",
+      "value": "(16) 98110-8387",
+      "href": "https://wa.me/5516981108387?text=Ol%C3%A1!%20Vim%20pelo%20site%20Placas%20RP%20e%20preciso%20de%20atendimento%20para%20placa%20veicular%20padr%C3%A3o%20Mercosul%20em%20Ribeir%C3%A3o%20Preto.",
+      "note": "Envie o tipo do veículo e o serviço desejado."
+    },
+    {
+      "title": "Telefone",
+      "text": "Fale com a equipe durante o horário comercial.",
+      "value": "(16) 99999-9999",
+      "href": "tel:5516999999999",
+      "note": "Atendimento para Ribeirão Preto - SP."
+    },
+    {
+      "title": "E-mail",
+      "text": "Envie sua solicitação por e-mail.",
+      "value": "contato@placasrp.com.br",
+      "href": "mailto:contato@placasrp.com.br",
+      "note": "Responderemos o mais rápido possível."
+    }
+  ],
+  "imageBlock": {
+    "image": "/images/placas-rp-atendimento.jpg",
+    "imageAlt": "Balcão de atendimento Placas RP",
+    "caption": "Atendimento local para placas veiculares padrão Mercosul em Ribeirão Preto.",
+    "googleMapsUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119050.36820225274!2d-47.802454749999995!3d-21.179284049999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b9bf1d68acc21d%3A0x37b8ee0abedeea39!2sRibeir%C3%A3o%20Preto%2C%20SP!5e0!3m2!1spt-BR!2sbr!4v1783637354156!5m2!1spt-BR!2sbr",
+    "googleMapsButtonText": "",
+    "googleMapsButtonUrl": "https://maps.app.goo.gl/ebWMf3uhErjGpQcg7"
+  },
+  "cta": {
+    "label": "Atendimento",
+    "title": "Resolva sua placa com orientação clara",
+    "text": "Chame no WhatsApp e receba a orientação inicial para o seu caso.",
+    "buttonText": "Falar no WhatsApp",
+    "buttonHref": "",
+    "status": "Online",
+    "whatsappMessage": "Olá! Vim pelo site Placas RP e preciso de atendimento para placa veicular padrão Mercosul em Ribeirão Preto."
+  }
+}

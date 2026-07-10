@@ -1,0 +1,503 @@
+{
+  "seo": {
+    "title": "Serviços de emplacamento Mercosul em Ribeirão Preto",
+    "description": "Placas Mercosul para carro, moto, utilitários, segunda via e troca de padrão em Ribeirão Preto - SP.",
+    "image": "/images/placas-rp-hero.jpg"
+  },
+  "schemaJsonLd": "",
+  "contactInfo": {
+    "phoneDisplay": "(16) 99999-9999",
+    "phoneDigits": "5516999999999",
+    "whatsappMessage": "Olá! Vim pelo site Placas RP e preciso de atendimento para placa veicular padrão Mercosul em Ribeirão Preto.",
+    "city": "Ribeirão Preto",
+    "region": "SP",
+    "siteUrl": "https://placasrp.com.br"
+  },
+  "hero": {
+    "label": "Serviços",
+    "title": "Serviços",
+    "subtitle": "Placas veiculares padrão Mercosul com atendimento em Ribeirão Preto - SP.",
+    "image": "/images/placas-rp-hero.png",
+    "imageAlt": "Serviços de placas Mercosul em Ribeirão Preto",
+    "primaryButtonText": "Solicitar atendimento",
+    "secondaryButtonText": "(16) 99999-9999"
+  },
+  "intro": {
+    "label": "O que fazemos",
+    "title": "Emplacamento Mercosul e placas veiculares",
+    "subtitle": "Atendimento para diferentes situações de placa, com orientação clara e comunicação direta.",
+    "image": "/images/placas-rp-atendimento.png",
+    "imageAlt": "Atendimento para placa Mercosul",
+    "paragraphs": [
+      "A Placas RP atende proprietários de veículos em Ribeirão Preto que precisam de placa padrão Mercosul, segunda via, troca de placa ou orientação para primeiro emplacamento."
+    ]
+  },
+  "services": {
+    "label": "Catálogo",
+    "title": "Escolha o serviço que você precisa",
+    "subtitle": "Confira as principais soluções da Placas RP para placas veiculares em Ribeirão Preto.",
+    "buttonText": "Saiba mais",
+    "items": [
+      {
+        "id": "placa-mercosul-carro",
+        "slug": "placa-mercosul-carro",
+        "enabled": true,
+        "featuredOnHome": true,
+        "icon": "01",
+        "title": "Placa Mercosul para Carro",
+        "text": "Atendimento para placa veicular padrão Mercosul em automóveis, com orientação sobre documentos e instalação em Ribeirão Preto.",
+        "image": "/images/instalar-placa-mercosul-ribeirao-preto-3.jpg",
+        "imageAlt": "Instalação de placa Mercosul em carro",
+        "detail": {
+          "heroTitle": "Placa Mercosul para Carro em Ribeirão Preto",
+          "heroSubtitle": "Placa padrão Mercosul para automóveis, com atendimento local, conferência de dados e instalação cuidadosa.",
+          "heroImage": "/images/instalar-placa-mercosul-ribeirao-preto-4.jpg",
+          "contentTitle": "Placa padrão Mercosul para carros em Ribeirão Preto",
+          "introParagraphs": [
+            "<p>A Placas RP atende motoristas de Ribeir&atilde;o Preto que precisam de placa Mercosul para carro com orienta&ccedil;&atilde;o clara, confer&ecirc;ncia de dados e instala&ccedil;&atilde;o cuidadosa.</p>\n<p>O atendimento &eacute; feito para reduzir d&uacute;vidas no processo, organizar a documenta&ccedil;&atilde;o necess&aacute;ria e entregar uma placa bem fixada, com acabamento limpo e dentro do padr&atilde;o visual Mercosul.</p>\n<h2>Como funciona o atendimento</h2>\n<p>Voc&ecirc; entra em contato pelo WhatsApp, informa o tipo de ve&iacute;culo e recebe a orienta&ccedil;&atilde;o inicial sobre documentos, dados do ve&iacute;culo e disponibilidade. Depois, a equipe acompanha a prepara&ccedil;&atilde;o da placa e combina a melhor forma de instala&ccedil;&atilde;o ou retirada.</p>\n<h2>Documentos e dados do ve&iacute;culo</h2>\n<p>Os documentos podem variar conforme o caso: primeiro emplacamento, segunda via, troca de padr&atilde;o ou transfer&ecirc;ncia. Por isso, nossa equipe confirma as informa&ccedil;&otilde;es antes de iniciar o atendimento, evitando deslocamentos desnecess&aacute;rios.</p>\n<h2>Instala&ccedil;&atilde;o com cuidado</h2>\n<p>A fixa&ccedil;&atilde;o &eacute; feita com aten&ccedil;&atilde;o ao alinhamento, acabamento e seguran&ccedil;a da placa no ve&iacute;culo. O objetivo &eacute; entregar um servi&ccedil;o r&aacute;pido, organizado e adequado para o uso di&aacute;rio.</p>"
+          ],
+          "sections": [],
+          "faqTitle": "Dúvidas comuns sobre placa mercosul para carro",
+          "faqItems": [
+            {
+              "question": "Preciso levar o veículo?",
+              "answer": "Em muitos casos, a instalação precisa ser combinada com o veículo disponível. Chame no WhatsApp para confirmar a melhor orientação para o seu caso."
+            },
+            {
+              "question": "Quais documentos preciso apresentar?",
+              "answer": "A documentação depende do tipo de atendimento. Informe se é 0 km, segunda via, troca de padrão ou transferência para receber a lista correta."
+            },
+            {
+              "question": "Atendem em Ribeirão Preto?",
+              "answer": "Sim. O atendimento é voltado para Ribeirão Preto - SP, com orientação por WhatsApp e disponibilidade conforme agenda."
+            }
+          ],
+          "aboutTitle": "Atendimento local Placas RP",
+          "aboutParagraphs": [
+            "A Placas RP foi pensada para quem precisa resolver placa veicular sem complicação, com atendimento direto e linguagem simples.",
+            "Trabalhamos com foco em agilidade, conferência das informações e cuidado na instalação das placas padrão Mercosul."
+          ],
+          "aboutImage": "/images/placas-rp-atendimento.jpg",
+          "benefits": [
+            "Atendimento por WhatsApp",
+            "Orientação documental",
+            "Instalação cuidadosa",
+            "Foco em Ribeirão Preto"
+          ],
+          "schemaJsonLd": ""
+        }
+      },
+      {
+        "id": "placa-mercosul-moto",
+        "slug": "placa-mercosul-moto",
+        "enabled": true,
+        "featuredOnHome": true,
+        "icon": "02",
+        "title": "Placa Mercosul para Moto",
+        "text": "Placas para motocicletas com foco em agilidade, orientação documental e fixação correta no suporte da moto.",
+        "image": "/images/trocando-placa-moto-mercosul-em-ribeirao-preto.jpg",
+        "imageAlt": "Instalação de placa Mercosul em moto",
+        "detail": {
+          "heroTitle": "Placa Mercosul para Moto em Ribeirão Preto",
+          "heroSubtitle": "Atendimento para placa padrão Mercosul de motocicletas, com suporte na conferência das informações e instalação.",
+          "heroImage": "/images/trocando-placa-moto-mercosul-em-ribeirao-preto-2.jpg",
+          "contentTitle": "Placa Mercosul para motos com atendimento prático",
+          "introParagraphs": [
+            "<p>A Placas RP atende motoristas de Ribeir&atilde;o Preto que precisam de placa Mercosul para moto com orienta&ccedil;&atilde;o clara, confer&ecirc;ncia de dados e instala&ccedil;&atilde;o cuidadosa.</p>\n<p>O atendimento &eacute; feito para reduzir d&uacute;vidas no processo, organizar a documenta&ccedil;&atilde;o necess&aacute;ria e entregar uma placa bem fixada, com acabamento limpo e dentro do padr&atilde;o visual Mercosul.</p>\n<h2>Como funciona o atendimento</h2>\n<p>Voc&ecirc; entra em contato pelo WhatsApp, informa o tipo de ve&iacute;culo e recebe a orienta&ccedil;&atilde;o inicial sobre documentos, dados do ve&iacute;culo e disponibilidade. Depois, a equipe acompanha a prepara&ccedil;&atilde;o da placa e combina a melhor forma de instala&ccedil;&atilde;o ou retirada.</p>\n<h2>Documentos e dados do ve&iacute;culo</h2>\n<p>Os documentos podem variar conforme o caso: primeiro emplacamento, segunda via, troca de padr&atilde;o ou transfer&ecirc;ncia. Por isso, nossa equipe confirma as informa&ccedil;&otilde;es antes de iniciar o atendimento, evitando deslocamentos desnecess&aacute;rios.</p>\n<h2>Instala&ccedil;&atilde;o com cuidado</h2>\n<p>A fixa&ccedil;&atilde;o &eacute; feita com aten&ccedil;&atilde;o ao alinhamento, acabamento e seguran&ccedil;a da placa no ve&iacute;culo. O objetivo &eacute; entregar um servi&ccedil;o r&aacute;pido, organizado e adequado para o uso di&aacute;rio.</p>"
+          ],
+          "sections": [],
+          "faqTitle": "Dúvidas comuns sobre placa mercosul para moto",
+          "faqItems": [
+            {
+              "question": "Preciso levar o veículo?",
+              "answer": "Em muitos casos, a instalação precisa ser combinada com o veículo disponível. Chame no WhatsApp para confirmar a melhor orientação para o seu caso."
+            },
+            {
+              "question": "Quais documentos preciso apresentar?",
+              "answer": "A documentação depende do tipo de atendimento. Informe se é 0 km, segunda via, troca de padrão ou transferência para receber a lista correta."
+            },
+            {
+              "question": "Atendem em Ribeirão Preto?",
+              "answer": "Sim. O atendimento é voltado para Ribeirão Preto - SP, com orientação por WhatsApp e disponibilidade conforme agenda."
+            }
+          ],
+          "aboutTitle": "Atendimento local Placas RP",
+          "aboutParagraphs": [
+            "A Placas RP foi pensada para quem precisa resolver placa veicular sem complicação, com atendimento direto e linguagem simples.",
+            "Trabalhamos com foco em agilidade, conferência das informações e cuidado na instalação das placas padrão Mercosul."
+          ],
+          "aboutImage": "/images/placas-rp-atendimento.jpg",
+          "benefits": [
+            "Atendimento por WhatsApp",
+            "Orientação documental",
+            "Instalação cuidadosa",
+            "Foco em Ribeirão Preto"
+          ],
+          "schemaJsonLd": ""
+        }
+      },
+      {
+        "id": "placa-caminhao-utilitario",
+        "slug": "placa-caminhao-utilitario",
+        "enabled": true,
+        "featuredOnHome": true,
+        "icon": "03",
+        "title": "Placa para Caminhão e Utilitário",
+        "text": "Atendimento para veículos comerciais, utilitários e caminhões conforme o tipo de placa e necessidade do proprietário.",
+        "image": "/images/instalacao-placa-mercosul-aluguel-caminhao-3.jpg",
+        "imageAlt": "Placas veiculares para utilitários e caminhões",
+        "detail": {
+          "heroTitle": "Placa para Caminhão e Utilitário em Ribeirão Preto",
+          "heroSubtitle": "Placas padrão Mercosul para veículos de trabalho, utilitários e caminhões em Ribeirão Preto.",
+          "heroImage": "/images/instalacao-placa-mercosul-aluguel-caminhao-4.jpg",
+          "contentTitle": "Emplacamento para veículos comerciais em Ribeirão Preto",
+          "introParagraphs": [
+            "<p>A Placas RP atende motoristas de Ribeir&atilde;o Preto que precisam de placa para caminh&atilde;o ou utilit&aacute;rio com orienta&ccedil;&atilde;o clara, confer&ecirc;ncia de dados e instala&ccedil;&atilde;o cuidadosa.</p>\n<p>O atendimento &eacute; feito para reduzir d&uacute;vidas no processo, organizar a documenta&ccedil;&atilde;o necess&aacute;ria e entregar uma placa bem fixada, com acabamento limpo e dentro do padr&atilde;o visual Mercosul.</p>\n<h2>Como funciona o atendimento</h2>\n<p>Voc&ecirc; entra em contato pelo WhatsApp, informa o tipo de ve&iacute;culo e recebe a orienta&ccedil;&atilde;o inicial sobre documentos, dados do ve&iacute;culo e disponibilidade. Depois, a equipe acompanha a prepara&ccedil;&atilde;o da placa e combina a melhor forma de instala&ccedil;&atilde;o ou retirada.</p>\n<h2>Documentos e dados do ve&iacute;culo</h2>\n<p>Os documentos podem variar conforme o caso: primeiro emplacamento, segunda via, troca de padr&atilde;o ou transfer&ecirc;ncia. Por isso, nossa equipe confirma as informa&ccedil;&otilde;es antes de iniciar o atendimento, evitando deslocamentos desnecess&aacute;rios.</p>\n<h2>Instala&ccedil;&atilde;o com cuidado</h2>\n<p>A fixa&ccedil;&atilde;o &eacute; feita com aten&ccedil;&atilde;o ao alinhamento, acabamento e seguran&ccedil;a da placa no ve&iacute;culo. O objetivo &eacute; entregar um servi&ccedil;o r&aacute;pido, organizado e adequado para o uso di&aacute;rio.</p>"
+          ],
+          "sections": [],
+          "faqTitle": "Dúvidas comuns sobre placa para caminhão e utilitário",
+          "faqItems": [
+            {
+              "question": "Preciso levar o veículo?",
+              "answer": "Em muitos casos, a instalação precisa ser combinada com o veículo disponível. Chame no WhatsApp para confirmar a melhor orientação para o seu caso."
+            },
+            {
+              "question": "Quais documentos preciso apresentar?",
+              "answer": "A documentação depende do tipo de atendimento. Informe se é 0 km, segunda via, troca de padrão ou transferência para receber a lista correta."
+            },
+            {
+              "question": "Atendem em Ribeirão Preto?",
+              "answer": "Sim. O atendimento é voltado para Ribeirão Preto - SP, com orientação por WhatsApp e disponibilidade conforme agenda."
+            }
+          ],
+          "aboutTitle": "Atendimento local Placas RP",
+          "aboutParagraphs": [
+            "A Placas RP foi pensada para quem precisa resolver placa veicular sem complicação, com atendimento direto e linguagem simples.",
+            "Trabalhamos com foco em agilidade, conferência das informações e cuidado na instalação das placas padrão Mercosul."
+          ],
+          "aboutImage": "/images/placas-rp-atendimento.jpg",
+          "benefits": [
+            "Atendimento por WhatsApp",
+            "Orientação documental",
+            "Instalação cuidadosa",
+            "Foco em Ribeirão Preto"
+          ],
+          "schemaJsonLd": ""
+        }
+      },
+      {
+        "id": "segunda-via-placa",
+        "slug": "segunda-via-placa",
+        "enabled": true,
+        "featuredOnHome": true,
+        "icon": "04",
+        "title": "Segunda Via de Placa",
+        "text": "Orientação para solicitação de segunda via em casos de dano, perda, furto, roubo ou necessidade de substituição.",
+        "image": "/images/placas-rp-atendimento.jpg",
+        "imageAlt": "Atendimento para segunda via de placa veicular",
+        "detail": {
+          "heroTitle": "Segunda Via de Placa em Ribeirão Preto",
+          "heroSubtitle": "Atendimento para segunda via de placa veicular com orientação sobre documentos e próximos passos.",
+          "heroImage": "/images/placas-rp-atendimento.jpg",
+          "contentTitle": "Segunda via de placa veicular sem complicação",
+          "introParagraphs": [
+            "<p>A Placas RP atende motoristas de Ribeir&atilde;o Preto que precisam de segunda via de placa com orienta&ccedil;&atilde;o clara, confer&ecirc;ncia de dados e instala&ccedil;&atilde;o cuidadosa.</p>\n<p>O atendimento &eacute; feito para reduzir d&uacute;vidas no processo, organizar a documenta&ccedil;&atilde;o necess&aacute;ria e entregar uma placa bem fixada, com acabamento limpo e dentro do padr&atilde;o visual Mercosul.</p>\n<h2>Como funciona o atendimento</h2>\n<p>Voc&ecirc; entra em contato pelo WhatsApp, informa o tipo de ve&iacute;culo e recebe a orienta&ccedil;&atilde;o inicial sobre documentos, dados do ve&iacute;culo e disponibilidade. Depois, a equipe acompanha a prepara&ccedil;&atilde;o da placa e combina a melhor forma de instala&ccedil;&atilde;o ou retirada.</p>\n<h2>Documentos e dados do ve&iacute;culo</h2>\n<p>Os documentos podem variar conforme o caso: primeiro emplacamento, segunda via, troca de padr&atilde;o ou transfer&ecirc;ncia. Por isso, nossa equipe confirma as informa&ccedil;&otilde;es antes de iniciar o atendimento, evitando deslocamentos desnecess&aacute;rios.</p>\n<h2>Instala&ccedil;&atilde;o com cuidado</h2>\n<p>A fixa&ccedil;&atilde;o &eacute; feita com aten&ccedil;&atilde;o ao alinhamento, acabamento e seguran&ccedil;a da placa no ve&iacute;culo. O objetivo &eacute; entregar um servi&ccedil;o r&aacute;pido, organizado e adequado para o uso di&aacute;rio.</p>"
+          ],
+          "sections": [],
+          "faqTitle": "Dúvidas comuns sobre segunda via de placa",
+          "faqItems": [
+            {
+              "question": "Preciso levar o veículo?",
+              "answer": "Em muitos casos, a instalação precisa ser combinada com o veículo disponível. Chame no WhatsApp para confirmar a melhor orientação para o seu caso."
+            },
+            {
+              "question": "Quais documentos preciso apresentar?",
+              "answer": "A documentação depende do tipo de atendimento. Informe se é 0 km, segunda via, troca de padrão ou transferência para receber a lista correta."
+            },
+            {
+              "question": "Atendem em Ribeirão Preto?",
+              "answer": "Sim. O atendimento é voltado para Ribeirão Preto - SP, com orientação por WhatsApp e disponibilidade conforme agenda."
+            }
+          ],
+          "aboutTitle": "Atendimento local Placas RP",
+          "aboutParagraphs": [
+            "A Placas RP foi pensada para quem precisa resolver placa veicular sem complicação, com atendimento direto e linguagem simples.",
+            "Trabalhamos com foco em agilidade, conferência das informações e cuidado na instalação das placas padrão Mercosul."
+          ],
+          "aboutImage": "/images/placas-rp-atendimento.jpg",
+          "benefits": [
+            "Atendimento por WhatsApp",
+            "Orientação documental",
+            "Instalação cuidadosa",
+            "Foco em Ribeirão Preto"
+          ],
+          "schemaJsonLd": ""
+        }
+      },
+      {
+        "id": "troca-padrao-mercosul",
+        "slug": "troca-padrao-mercosul",
+        "enabled": true,
+        "featuredOnHome": true,
+        "icon": "05",
+        "title": "Troca para Padrão Mercosul",
+        "text": "Substituição de placa antiga para o padrão Mercosul, conforme o caso do veículo e as exigências aplicáveis.",
+        "image": "/images/troca-placa-antiga-para-mercosul-ribeirao-preto-sp-3.jpg",
+        "imageAlt": "Troca de placa antiga para placa Mercosul",
+        "detail": {
+          "heroTitle": "Troca para Padrão Mercosul em Ribeirão Preto",
+          "heroSubtitle": "Orientação e atendimento para troca da placa antiga para o padrão Mercosul em Ribeirão Preto.",
+          "heroImage": "/images/troca-placa-antiga-para-mercosul-ribeirao-preto-sp-4.jpg",
+          "contentTitle": "Troca de placa para o padrão Mercosul",
+          "introParagraphs": [
+            "<p>A Placas RP atende motoristas de Ribeir&atilde;o Preto que precisam de troca de placa para padr&atilde;o Mercosul com orienta&ccedil;&atilde;o clara, confer&ecirc;ncia de dados e instala&ccedil;&atilde;o cuidadosa.</p>\n<p>O atendimento &eacute; feito para reduzir d&uacute;vidas no processo, organizar a documenta&ccedil;&atilde;o necess&aacute;ria e entregar uma placa bem fixada, com acabamento limpo e dentro do padr&atilde;o visual Mercosul.</p>\n<h2>Como funciona o atendimento</h2>\n<p>Voc&ecirc; entra em contato pelo WhatsApp, informa o tipo de ve&iacute;culo e recebe a orienta&ccedil;&atilde;o inicial sobre documentos, dados do ve&iacute;culo e disponibilidade. Depois, a equipe acompanha a prepara&ccedil;&atilde;o da placa e combina a melhor forma de instala&ccedil;&atilde;o ou retirada.</p>\n<h2>Documentos e dados do ve&iacute;culo</h2>\n<p>Os documentos podem variar conforme o caso: primeiro emplacamento, segunda via, troca de padr&atilde;o ou transfer&ecirc;ncia. Por isso, nossa equipe confirma as informa&ccedil;&otilde;es antes de iniciar o atendimento, evitando deslocamentos desnecess&aacute;rios.</p>\n<h2>Instala&ccedil;&atilde;o com cuidado</h2>\n<p>A fixa&ccedil;&atilde;o &eacute; feita com aten&ccedil;&atilde;o ao alinhamento, acabamento e seguran&ccedil;a da placa no ve&iacute;culo. O objetivo &eacute; entregar um servi&ccedil;o r&aacute;pido, organizado e adequado para o uso di&aacute;rio.</p>"
+          ],
+          "sections": [],
+          "faqTitle": "Dúvidas comuns sobre troca para padrão mercosul",
+          "faqItems": [
+            {
+              "question": "Preciso levar o veículo?",
+              "answer": "Em muitos casos, a instalação precisa ser combinada com o veículo disponível. Chame no WhatsApp para confirmar a melhor orientação para o seu caso."
+            },
+            {
+              "question": "Quais documentos preciso apresentar?",
+              "answer": "A documentação depende do tipo de atendimento. Informe se é 0 km, segunda via, troca de padrão ou transferência para receber a lista correta."
+            },
+            {
+              "question": "Atendem em Ribeirão Preto?",
+              "answer": "Sim. O atendimento é voltado para Ribeirão Preto - SP, com orientação por WhatsApp e disponibilidade conforme agenda."
+            }
+          ],
+          "aboutTitle": "Atendimento local Placas RP",
+          "aboutParagraphs": [
+            "A Placas RP foi pensada para quem precisa resolver placa veicular sem complicação, com atendimento direto e linguagem simples.",
+            "Trabalhamos com foco em agilidade, conferência das informações e cuidado na instalação das placas padrão Mercosul."
+          ],
+          "aboutImage": "/images/placas-rp-atendimento.jpg",
+          "benefits": [
+            "Atendimento por WhatsApp",
+            "Orientação documental",
+            "Instalação cuidadosa",
+            "Foco em Ribeirão Preto"
+          ],
+          "schemaJsonLd": ""
+        }
+      },
+      {
+        "id": "emplacamento-zero-transferencia",
+        "slug": "emplacamento-zero-transferencia",
+        "enabled": true,
+        "featuredOnHome": true,
+        "icon": "06",
+        "title": "Emplacamento 0 km e Transferência",
+        "text": "Orientação para primeiro emplacamento, transferência e regularização de placa conforme a situação do veículo.",
+        "image": "/images/emplacamento-mercosul-zero-km-3.jpg",
+        "imageAlt": "Atendimento para emplacamento 0 km e transferência",
+        "detail": {
+          "heroTitle": "Emplacamento 0 km e Transferência em Ribeirão Preto",
+          "heroSubtitle": "Atendimento para quem comprou veículo 0 km, está transferindo propriedade ou precisa orientar a regularização da placa.",
+          "heroImage": "/images/emplacamento-mercosul-zero-km-4.jpg",
+          "contentTitle": "Orientação para emplacamento 0 km e transferência",
+          "introParagraphs": [
+            "<p>A Placas RP atende motoristas de Ribeir&atilde;o Preto que precisam de emplacamento 0 km ou transfer&ecirc;ncia com orienta&ccedil;&atilde;o clara, confer&ecirc;ncia de dados e instala&ccedil;&atilde;o cuidadosa.</p>\n<p>O atendimento &eacute; feito para reduzir d&uacute;vidas no processo, organizar a documenta&ccedil;&atilde;o necess&aacute;ria e entregar uma placa bem fixada, com acabamento limpo e dentro do padr&atilde;o visual Mercosul.</p>\n<h2>Como funciona o atendimento</h2>\n<p>Voc&ecirc; entra em contato pelo WhatsApp, informa o tipo de ve&iacute;culo e recebe a orienta&ccedil;&atilde;o inicial sobre documentos, dados do ve&iacute;culo e disponibilidade. Depois, a equipe acompanha a prepara&ccedil;&atilde;o da placa e combina a melhor forma de instala&ccedil;&atilde;o ou retirada.</p>\n<h2>Documentos e dados do ve&iacute;culo</h2>\n<p>Os documentos podem variar conforme o caso: primeiro emplacamento, segunda via, troca de padr&atilde;o ou transfer&ecirc;ncia. Por isso, nossa equipe confirma as informa&ccedil;&otilde;es antes de iniciar o atendimento, evitando deslocamentos desnecess&aacute;rios.</p>\n<h2>Instala&ccedil;&atilde;o com cuidado</h2>\n<p>A fixa&ccedil;&atilde;o &eacute; feita com aten&ccedil;&atilde;o ao alinhamento, acabamento e seguran&ccedil;a da placa no ve&iacute;culo. O objetivo &eacute; entregar um servi&ccedil;o r&aacute;pido, organizado e adequado para o uso di&aacute;rio.</p>"
+          ],
+          "sections": [],
+          "faqTitle": "Dúvidas comuns sobre emplacamento 0 km e transferência",
+          "faqItems": [
+            {
+              "question": "Preciso levar o veículo?",
+              "answer": "Em muitos casos, a instalação precisa ser combinada com o veículo disponível. Chame no WhatsApp para confirmar a melhor orientação para o seu caso."
+            },
+            {
+              "question": "Quais documentos preciso apresentar?",
+              "answer": "A documentação depende do tipo de atendimento. Informe se é 0 km, segunda via, troca de padrão ou transferência para receber a lista correta."
+            },
+            {
+              "question": "Atendem em Ribeirão Preto?",
+              "answer": "Sim. O atendimento é voltado para Ribeirão Preto - SP, com orientação por WhatsApp e disponibilidade conforme agenda."
+            }
+          ],
+          "aboutTitle": "Atendimento local Placas RP",
+          "aboutParagraphs": [
+            "A Placas RP foi pensada para quem precisa resolver placa veicular sem complicação, com atendimento direto e linguagem simples.",
+            "Trabalhamos com foco em agilidade, conferência das informações e cuidado na instalação das placas padrão Mercosul."
+          ],
+          "aboutImage": "/images/placas-rp-atendimento.jpg",
+          "benefits": [
+            "Atendimento por WhatsApp",
+            "Orientação documental",
+            "Instalação cuidadosa",
+            "Foco em Ribeirão Preto"
+          ],
+          "schemaJsonLd": ""
+        }
+      },
+      {
+        "id": "servico-1783638115120",
+        "slug": "placas-mini-e-reduzida",
+        "enabled": true,
+        "featuredOnHome": true,
+        "icon": "07",
+        "title": "Placas Mini e Reduzida",
+        "text": "Temos placas Mini 34x11 e Reduzida 34x13",
+        "image": "/images/placa-site-e-reduzida-mercosul.jpg",
+        "imageAlt": "",
+        "detail": {
+          "heroTitle": "Placas Mini e Reduzida",
+          "heroSubtitle": "Temos placas Mini 34x11 e Reduzida 34x13",
+          "heroImage": "/images/placa-site-e-reduzida-mercosul-2.jpg",
+          "contentTitle": "Novo servico com qualidade e agilidade",
+          "introParagraphs": [
+            "<p>Temos placas Mini 34x11 e Reduzida 34x13</p>"
+          ],
+          "sections": [],
+          "faqTitle": "Duvidas comuns sobre novo servico",
+          "faqItems": [
+            {
+              "question": "Como funciona o processo de instalacao?",
+              "answer": "Descreva o processo de medicao, fabricacao e instalacao."
+            },
+            {
+              "question": "Como solicitar um orcamento?",
+              "answer": "Informe como o cliente deve enviar medidas, fotos ou projeto."
+            }
+          ],
+          "aboutTitle": "Quem somos",
+          "aboutParagraphs": [
+            "Apresente a empresa, sua experiencia e forma de trabalho.",
+            "Destaque qualidade, atendimento e compromisso com o projeto."
+          ],
+          "aboutImage": "/images/placas-rp-atendimento.jpg",
+          "benefits": [
+            "Projetos sob medida",
+            "Instalacao profissional",
+            "Garantia de qualidade",
+            "Equipe especializada"
+          ],
+          "schemaJsonLd": ""
+        }
+      },
+      {
+        "id": "servico-1783638182880",
+        "slug": "placas-preta-colecionador",
+        "enabled": true,
+        "featuredOnHome": true,
+        "icon": "08",
+        "title": "Placas Preta Colecionador",
+        "text": "Temos todos os tamanhos de Placas Pretas Colecionador",
+        "image": "/images/instalacao-placa-mercosul-colecionador-em-ribeirao-preto-sp.jpg",
+        "imageAlt": "",
+        "detail": {
+          "heroTitle": "Placas Pretas Colecionador",
+          "heroSubtitle": "Temos todos os tamanhos de Placas Pretas Colecionador",
+          "heroImage": "/images/instalacao-placa-mercosul-colecionador-em-ribeirao-preto-sp-2.jpg",
+          "contentTitle": "Novo servico com qualidade e agilidade",
+          "introParagraphs": [
+            "<p>Temos todos os tamanhos de Placas Pretas Colecionador</p>"
+          ],
+          "sections": [],
+          "faqTitle": "Duvidas comuns sobre novo servico",
+          "faqItems": [
+            {
+              "question": "Como funciona o processo de instalacao?",
+              "answer": "Descreva o processo de medicao, fabricacao e instalacao."
+            },
+            {
+              "question": "Como solicitar um orcamento?",
+              "answer": "Informe como o cliente deve enviar medidas, fotos ou projeto."
+            }
+          ],
+          "aboutTitle": "Quem somos",
+          "aboutParagraphs": [
+            "Apresente a empresa, sua experiencia e forma de trabalho.",
+            "Destaque qualidade, atendimento e compromisso com o projeto."
+          ],
+          "aboutImage": "/images/placas-rp-atendimento.jpg",
+          "benefits": [
+            "Projetos sob medida",
+            "Instalacao profissional",
+            "Garantia de qualidade",
+            "Equipe especializada"
+          ],
+          "schemaJsonLd": ""
+        }
+      },
+      {
+        "id": "servico-1783638216158",
+        "slug": "suporte-para-placas-de-carro-ou-moto",
+        "enabled": true,
+        "featuredOnHome": true,
+        "icon": "09",
+        "title": "Suporte para Placas de Carro ou Moto",
+        "text": "Temos suporte para placas de moto e suporte para placas de carro. Mais proteção para sua placa.",
+        "image": "/images/suporte-de-placas-de-carro-e-moto-padrao-mercosul-3.jpg",
+        "imageAlt": "",
+        "detail": {
+          "heroTitle": "Suporte para Placas de Carro ou Moto",
+          "heroSubtitle": "Temos suporte para placas de moto e suporte para placas de carro. Mais proteção para sua placa.",
+          "heroImage": "/images/suporte-de-placas-de-carro-e-moto-padrao-mercosul-4.jpg",
+          "contentTitle": "Novo servico com qualidade e agilidade",
+          "introParagraphs": [
+            "<p>Suporte para Placas de Carro ou Moto</p>"
+          ],
+          "sections": [],
+          "faqTitle": "Duvidas comuns sobre novo servico",
+          "faqItems": [
+            {
+              "question": "Como funciona o processo de instalacao?",
+              "answer": "Descreva o processo de medicao, fabricacao e instalacao."
+            },
+            {
+              "question": "Como solicitar um orcamento?",
+              "answer": "Informe como o cliente deve enviar medidas, fotos ou projeto."
+            }
+          ],
+          "aboutTitle": "Quem somos",
+          "aboutParagraphs": [
+            "Apresente a empresa, sua experiencia e forma de trabalho.",
+            "Destaque qualidade, atendimento e compromisso com o projeto."
+          ],
+          "aboutImage": "/images/placas-rp-atendimento.jpg",
+          "benefits": [
+            "Projetos sob medida",
+            "Instalacao profissional",
+            "Garantia de qualidade",
+            "Equipe especializada"
+          ],
+          "schemaJsonLd": ""
+        }
+      }
+    ]
+  },
+  "process": {
+    "label": "Como funciona",
+    "title": "Atendimento direto pelo WhatsApp",
+    "subtitle": "Você informa o caso, recebe orientação sobre documentos e combina a melhor forma de atendimento.",
+    "steps": []
+  },
+  "cta": {
+    "iconText": "RP",
+    "label": "Placas RP",
+    "title": "Solicite atendimento pelo WhatsApp",
+    "text": "Informe o tipo de veículo e o serviço desejado para receber orientação inicial.",
+    "buttonText": "Fale conosco"
+  },
+  "faq": {
+    "label": "Perguntas frequentes",
+    "title": "Dúvidas sobre placas Mercosul",
+    "subtitle": "",
+    "items": [
+      {
+        "question": "Como solicitar atendimento?",
+        "answer": "Chame no WhatsApp, informe o tipo do veículo e diga se precisa de placa nova, segunda via, troca de padrão ou orientação para 0 km."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Atendimento",
+    "title": "Conte-nos o que você precisa",
+    "text": "Envie os dados básicos do veículo e receba orientação da equipe.",
+    "cardLabel": "Fale agora",
+    "buttonText": "Receber atendimento"
+  }
+}

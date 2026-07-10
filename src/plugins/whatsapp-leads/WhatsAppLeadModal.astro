@@ -1,0 +1,447 @@
+---
+import { readData } from '../../lib/readData';
+
+const pluginsConfig = readData('pluginsConfig.json', {}) as any;
+const site = readData('siteConfig.json', {}) as any;
+const config = pluginsConfig?.whatsappLeads || {};
+const enabled = config.enabled === true;
+
+const title = config.title || 'Olá! Fale agora pelo WhatsApp';
+const fieldTitle = config.fieldTitle || 'Insira seu telefone';
+const buttonText = config.buttonText || 'Iniciar conversa';
+const logo = config.logo || site.logo || '/favicon.svg';
+---
+
+{enabled && (
+  <div
+    class="whatsapp-lead-modal"
+    id="whatsappLeadModal"
+    aria-hidden="true"
+    data-title={title}
+    data-field-title={fieldTitle}
+    data-button-text={buttonText}
+  >
+    <div class="whatsapp-lead-backdrop" data-whatsapp-lead-close></div>
+    <section class="whatsapp-lead-dialog" role="dialog" aria-modal="true" aria-labelledby="whatsappLeadTitle">
+      <header class="whatsapp-lead-header">
+        <span class="whatsapp-lead-logo">
+          <img src={logo} alt="" />
+        </span>
+        <strong id="whatsappLeadTitle">{title}</strong>
+        <button type="button" class="whatsapp-lead-close" aria-label="Fechar" data-whatsapp-lead-close>×</button>
+      </header>
+      <form class="whatsapp-lead-body" id="whatsappLeadForm" novalidate>
+        <label for="whatsappLeadPhone">{fieldTitle}</label>
+        <input
+          id="whatsappLeadPhone"
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="(__) _____-____"
+          aria-describedby="whatsappLeadError"
+          required
+        />
+        <p class="whatsapp-lead-error" id="whatsappLeadError" role="alert"></p>
+        <button type="submit" class="whatsapp-lead-submit">
+          <svg class="whatsapp-lead-submit-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16.04 3.2c-7.02 0-12.72 5.7-12.72 12.72 0 2.24.59 4.42 1.7 6.35L3.2 28.8l6.68-1.75a12.67 12.67 0 0 0 6.16 1.57c7.02 0 12.72-5.7 12.72-12.72S23.06 3.2 16.04 3.2Zm0 23.28c-1.93 0-3.82-.52-5.47-1.5l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.5 10.5 0 0 1-1.58-5.61c0-5.84 4.75-10.59 10.59-10.59s10.59 4.75 10.59 10.59-4.75 10.56-10.59 10.56Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.07 1.3 3.28c.16.21 2.25 3.43 5.44 4.81.76.33 1.36.53 1.82.68.76.24 1.46.21 2.01.13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z" fill="currentColor" />
+          </svg>
+          <span data-whatsapp-lead-submit-text>{buttonText}</span>
+        </button>
+      </form>
+    </section>
+  </div>
+)}
+
+{enabled && (
+<style>
+  .whatsapp-lead-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  .whatsapp-lead-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .whatsapp-lead-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 21, 38, 0.46);
+  }
+
+  .whatsapp-lead-dialog {
+    position: relative;
+    width: min(100%, 305px);
+    overflow: hidden;
+    border-radius: 8px;
+    background: #ece6df;
+    box-shadow: 0 24px 70px rgba(7, 21, 38, 0.28);
+    transform: translateY(12px) scale(.98);
+    transition: transform 180ms ease;
+  }
+
+  .whatsapp-lead-modal.is-open .whatsapp-lead-dialog {
+    transform: translateY(0) scale(1);
+  }
+
+  .whatsapp-lead-modal.is-float-anchor {
+    display: block;
+    padding: 0;
+  }
+
+  .whatsapp-lead-modal.is-float-anchor .whatsapp-lead-backdrop {
+    background: transparent;
+  }
+
+  .whatsapp-lead-modal.is-float-anchor .whatsapp-lead-dialog {
+    position: fixed;
+    right: var(--whatsapp-lead-right, 18px);
+    bottom: var(--whatsapp-lead-bottom, 96px);
+    width: min(calc(100vw - 28px), 305px);
+  }
+
+  .whatsapp-lead-header {
+    min-height: 88px;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 28px;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 10px 14px 24px;
+    background: #07856f;
+    color: #fff;
+  }
+
+  .whatsapp-lead-logo {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .14);
+  }
+
+  .whatsapp-lead-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
+  }
+
+  .whatsapp-lead-header strong {
+    color: #fff;
+    font-size: 0.9rem;
+    line-height: 1.25;
+    font-weight: 900;
+  }
+
+  .whatsapp-lead-close {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .whatsapp-lead-body {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .whatsapp-lead-body label {
+    color: #3f3f3f;
+    font-size: 1rem;
+    line-height: 1.2;
+    font-weight: 900;
+  }
+
+  .whatsapp-lead-body input {
+    width: 100%;
+    min-height: 38px;
+    border: 1px solid #d6d1ca;
+    border-radius: 9px;
+    background: #fff;
+    color: #333;
+    font-size: 1.18rem;
+    font-weight: 800;
+    text-align: center;
+    outline: 0;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .06);
+  }
+
+  .whatsapp-lead-body input:focus {
+    border-color: #20c866;
+    box-shadow: 0 0 0 3px rgba(32, 200, 102, .18);
+  }
+
+  .whatsapp-lead-error {
+    min-height: 16px;
+    color: #b42318;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: -4px 0 0;
+  }
+
+  .whatsapp-lead-body button {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: #25d366;
+    color: #fff;
+    cursor: pointer;
+    font-size: .95rem;
+    font-weight: 900;
+    box-shadow: 0 10px 20px rgba(37, 211, 102, .25);
+    transition: transform 160ms ease, background 160ms ease;
+  }
+
+  .whatsapp-lead-submit-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    display: block;
+  }
+
+  .whatsapp-lead-body button:hover {
+    background: #1ec65d;
+    transform: translateY(-1px);
+  }
+
+  .whatsapp-lead-body button:disabled {
+    cursor: wait;
+    opacity: .72;
+    transform: none;
+  }
+</style>
+)}
+
+{enabled && (
+<script>
+(function() {
+  var modal = document.getElementById('whatsappLeadModal');
+  var form = document.getElementById('whatsappLeadForm');
+  var phoneInput = document.getElementById('whatsappLeadPhone');
+  var errorEl = document.getElementById('whatsappLeadError');
+  var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  var submitText = submitBtn ? submitBtn.querySelector('[data-whatsapp-lead-submit-text]') : null;
+  var pendingHref = '';
+  var pendingText = '';
+  var pendingAnchor = null;
+  var lastFocused = null;
+
+  if (!modal || !form || !phoneInput || !submitBtn || !submitText || !errorEl) return;
+
+  function getContactWhatsappUrl(href) {
+    try {
+      var url = new URL(href, window.location.href);
+      var hostname = url.hostname.replace(/^www\./, '').toLowerCase();
+      var protocol = url.protocol.toLowerCase();
+
+      if (protocol === 'whatsapp:') {
+        return url.searchParams.get('phone') ? url.href : '';
+      }
+
+      if (hostname === 'wa.me') {
+        var pathDigits = url.pathname.replace(/\D/g, '');
+        return pathDigits.length >= 10 ? url.href : '';
+      }
+
+      if (hostname === 'api.whatsapp.com' || hostname === 'web.whatsapp.com') {
+        return url.searchParams.get('phone') ? url.href : '';
+      }
+    } catch {}
+
+    return '';
+  }
+
+  function localDigits(value) {
+    var digits = String(value || '').replace(/\D/g, '');
+    if ((digits.length === 12 || digits.length === 13) && digits.indexOf('55') === 0) {
+      digits = digits.slice(2);
+    }
+    return digits.slice(0, 11);
+  }
+
+  function formatPhone(value) {
+    var digits = localDigits(value);
+    if (digits.length <= 2) return digits ? '(' + digits : '';
+    if (digits.length <= 6) return '(' + digits.slice(0, 2) + ') ' + digits.slice(2);
+    if (digits.length <= 10) return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 6) + '-' + digits.slice(6);
+    return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 7) + '-' + digits.slice(7, 11);
+  }
+
+  function setError(message) {
+    errorEl.textContent = message || '';
+  }
+
+  function trackWhatsappInteraction(eventType, phoneDigits, href, text) {
+    fetch('/api/whatsapp-leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        eventType: eventType,
+        phoneDigits: phoneDigits || '',
+        targetUrl: href || pendingHref,
+        pageUrl: window.location.href,
+        pageTitle: document.title,
+        sourceText: text || pendingText || 'WhatsApp'
+      })
+    }).catch(function() {});
+  }
+
+  function setFloatAnchorPosition(anchor) {
+    if (!anchor) return;
+
+    var rect = anchor.getBoundingClientRect();
+    var viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+    var dialogWidth = Math.min(305, viewportWidth - 28);
+    var minGap = 14;
+    var preferredRight = viewportWidth - rect.right;
+    var maxRight = Math.max(minGap, viewportWidth - dialogWidth - minGap);
+    var right = Math.min(Math.max(minGap, preferredRight), maxRight);
+    var bottom = Math.max(minGap, (window.innerHeight || document.documentElement.clientHeight) - rect.top + 12);
+
+    modal.style.setProperty('--whatsapp-lead-right', right + 'px');
+    modal.style.setProperty('--whatsapp-lead-bottom', bottom + 'px');
+  }
+
+  function setModalPosition(anchor) {
+    pendingAnchor = anchor && anchor.classList && anchor.classList.contains('whatsapp-float') ? anchor : null;
+
+    if (pendingAnchor) {
+      modal.classList.add('is-float-anchor');
+      setFloatAnchorPosition(pendingAnchor);
+      return;
+    }
+
+    modal.classList.remove('is-float-anchor');
+    modal.style.removeProperty('--whatsapp-lead-right');
+    modal.style.removeProperty('--whatsapp-lead-bottom');
+  }
+
+  function openModal(href, text, anchor) {
+    pendingHref = href;
+    pendingText = text || '';
+    lastFocused = document.activeElement;
+    setError('');
+    setModalPosition(anchor);
+    phoneInput.value = formatPhone(localStorage.getItem('whatsapp-lead-phone') || '');
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(function() { phoneInput.focus(); }, 40);
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    setError('');
+    pendingAnchor = null;
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  function continueToWhatsapp() {
+    window.open(pendingHref, '_blank', 'noopener,noreferrer');
+    closeModal();
+  }
+
+  document.addEventListener('click', function(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link || link.hasAttribute('data-whatsapp-lead-bypass')) return;
+    var whatsappHref = getContactWhatsappUrl(link.getAttribute('href') || '');
+    if (!whatsappHref) return;
+
+    event.preventDefault();
+    trackWhatsappInteraction('whatsapp_button_click', '', whatsappHref, (link.textContent || '').trim());
+    openModal(whatsappHref, (link.textContent || '').trim(), link);
+  }, true);
+
+  window.addEventListener('resize', function() {
+    if (pendingAnchor && modal.classList.contains('is-open')) {
+      setFloatAnchorPosition(pendingAnchor);
+    }
+  });
+
+  phoneInput.addEventListener('input', function() {
+    phoneInput.value = formatPhone(phoneInput.value);
+    setError('');
+  });
+
+  form.addEventListener('submit', async function(event) {
+    event.preventDefault();
+    var digits = localDigits(phoneInput.value);
+    trackWhatsappInteraction('modal_submit_click', digits, pendingHref, pendingText);
+
+    if (digits.length < 10 || digits.length > 11) {
+      setError('Digite um telefone válido com DDD.');
+      phoneInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitText.textContent = 'Salvando...';
+    setError('');
+
+    try {
+      var formattedPhone = formatPhone(digits);
+      var response = await fetch('/api/whatsapp-leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: formattedPhone,
+          phoneDigits: digits,
+          targetUrl: pendingHref,
+          pageUrl: window.location.href,
+          pageTitle: document.title,
+          sourceText: pendingText
+        })
+      });
+      var payload = await response.json().catch(function() { return {}; });
+      if (!response.ok || payload.error) throw new Error(payload.error || 'Não foi possível salvar seu telefone.');
+
+      localStorage.setItem('whatsapp-lead-phone', formattedPhone);
+      continueToWhatsapp();
+    } catch (error) {
+      setError(error.message || 'Não foi possível salvar. Tente novamente.');
+    } finally {
+      submitBtn.disabled = false;
+      submitText.textContent = modal.getAttribute('data-button-text') || 'Iniciar conversa';
+    }
+  });
+
+  modal.querySelectorAll('[data-whatsapp-lead-close]').forEach(function(button) {
+    button.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
+})();
+</script>
+)}

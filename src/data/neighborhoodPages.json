@@ -1,0 +1,18 @@
+{
+    "pages": {
+        "centro": {
+            "title": "Placas veiculares no Centro, Ribeirão Preto - SP",
+            "heroButtonHref": "https://wa.me/5516999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20Placas%20RP%20e%20preciso%20de%20atendimento%20para%20placa%20veicular%20padr%C3%A3o%20Mercosul%20em%20Ribeir%C3%A3o%20Preto.",
+            "mainContent": "<h2>Atendimento para placas no Centro de Ribeir&atilde;o Preto</h2>\n<p>A Placas RP atende solicita&ccedil;&otilde;es de placas veiculares padr&atilde;o Mercosul para motoristas e empresas na regi&atilde;o central de Ribeir&atilde;o Preto.</p>\n<p>Informe seu bairro, tipo do ve&iacute;culo e servi&ccedil;o desejado para confirmar disponibilidade e receber orienta&ccedil;&atilde;o sobre documentos e pr&oacute;ximos passos.</p>"
+        },
+        "campos-eliseos": {
+            "title": "Placas Mercosul nos Campos Elíseos, Ribeirão Preto - SP",
+            "description": "Atendimento para placas veiculares padrão Mercosul nos Campos Elíseos, Ribeirão Preto - SP."
+        },
+        "jardim-paulista": {
+            "mainContent": "<h2>Placas veiculares no bairro Jardim Paulista</h2>\n<p>Precisa de placa veicular em Jardim Paulista? A Placas RP orienta motoristas em Ribeir&atilde;o Preto - SP.</p>\n<p>Orienta&ccedil;&atilde;o para placa Mercosul, segunda via e troca de padr&atilde;o no Jardim Paulista.</p>",
+            "availabilityText": "O atendimento depende da disponibilidade por endereço, tipo de veículo, documentação e agenda.",
+            "ctaTitle": "Solicite atendimento no Jardim Paulista"
+        }
+    }
+}

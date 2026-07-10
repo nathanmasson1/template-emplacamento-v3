@@ -1,0 +1,350 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { readData } from '../lib/readData';
+import { getBusinessSchemaType } from '../lib/businessSchema';
+import { buildWhatsappHref } from '../lib/whatsapp';
+
+type ServiceItem = {
+  id?: string;
+  slug?: string;
+  enabled?: boolean;
+  icon?: string;
+  title: string;
+  text: string;
+  image?: string;
+  imageAlt?: string;
+};
+
+const page = readData('servicos.json') || {};
+const site = readData('siteConfig.json') || {};
+const pluginsConfig = readData('pluginsConfig.json') || {};
+const businessSchemaType = getBusinessSchemaType(pluginsConfig);
+const seo = page.seo || {};
+const hero = page.hero || {};
+const services = page.services || {};
+const cta = page.cta || {};
+const contactInfo = page.contactInfo || {};
+
+const phoneDisplay = site.contact?.phone || contactInfo.phoneDisplay || '(16) 99999-9999';
+const whatsappMessage = contactInfo.whatsappMessage || 'Olá! Preciso de atendimento para placa veicular padrão Mercosul em Ribeirão Preto.';
+const whatsappHref = buildWhatsappHref(site.contact || { phone: phoneDisplay }, whatsappMessage);
+const serviceItems: ServiceItem[] = (Array.isArray(services.items) ? services.items : [])
+  .filter((service: ServiceItem) => service.enabled !== false);
+
+function extractJsonLd(value: string) {
+  const text = String(value || '').trim();
+  const match = text.match(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
+  return (match ? match[1] : text).trim();
+}
+
+function serializeJsonLd(value?: string) {
+  const text = extractJsonLd(value || '');
+  if (!text) return '';
+
+  try {
+    const parsed = JSON.parse(text);
+    if (!parsed || typeof parsed !== 'object') return '';
+    return JSON.stringify(parsed).replace(/</g, '\\u003c');
+  } catch {
+    return '';
+  }
+}
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: seo.title || 'Placas veiculares Mercosul em Ribeirão Preto',
+  description: seo.description || 'Placas Mercosul para carro, moto, utilitários e segunda via.',
+  provider: {
+    '@type': businessSchemaType,
+    name: site.name || 'Placas RP',
+    url: site.url || 'https://placasrp.com.br',
+    telephone: phoneDisplay,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: contactInfo.city || 'Ribeirão Preto',
+      addressRegion: contactInfo.region || 'SP',
+      addressCountry: 'BR',
+    },
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: services.title || 'Serviços e Produtos',
+    itemListElement: serviceItems.map((service) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: service.title,
+        description: service.text,
+      },
+    })),
+  },
+};
+const customSchemaJsonLd = serializeJsonLd(page.schemaJsonLd);
+const pageSchemaJsonLd = customSchemaJsonLd || JSON.stringify(serviceSchema).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title={seo.title || 'Serviços de placas Mercosul'}
+  description={seo.description || 'Conheça nossos serviços de placas veiculares em Ribeirão Preto.'}
+  image={seo.image || '/images/placas-rp-hero.png'}
+  canonicalURL="/servicos/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Serviços', url: '/servicos/' },
+  ]}
+>
+  <script type="application/ld+json" set:html={pageSchemaJsonLd} />
+
+  <section class="title-band">
+    <div class="container">
+      <h1>{hero.title || 'Serviços'}</h1>
+    </div>
+  </section>
+
+  <section class="catalog">
+    <div class="container">
+      <div class="section-heading">
+        {services.label && <span>{services.label}</span>}
+        <h2>{services.title || 'Serviços e Produtos'}</h2>
+        {services.subtitle && <p>{services.subtitle}</p>}
+      </div>
+
+      {serviceItems.length > 0 ? (
+        <div class="service-grid">
+          {serviceItems.map((service) => (
+            <article class="service-card">
+              <a
+                href={service.slug ? `/${service.slug}` : whatsappHref}
+                class="service-image"
+                target={service.slug ? undefined : '_blank'}
+                rel={service.slug ? undefined : 'nofollow noopener noreferrer'}
+              >
+                <img
+                  src={service.image || '/images/placas-rp-carro.png'}
+                  alt={service.imageAlt || service.title}
+                  loading="lazy"
+                />
+              </a>
+              <div class="service-body">
+                <h3>
+                  <a
+                    href={service.slug ? `/${service.slug}` : whatsappHref}
+                    target={service.slug ? undefined : '_blank'}
+                    rel={service.slug ? undefined : 'nofollow noopener noreferrer'}
+                  >{service.title}</a>
+                </h3>
+                <p>{service.text}</p>
+                <a
+                  class="service-more"
+                  href={service.slug ? `/${service.slug}` : whatsappHref}
+                  target={service.slug ? undefined : '_blank'}
+                  rel={service.slug ? undefined : 'nofollow noopener noreferrer'}
+                >
+                  {services.buttonText || 'Saiba mais'}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">Nenhum serviço ativo no momento.</div>
+      )}
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <div class="container">
+      <div class="quote-box">
+        <div class="quote-mark">{cta.iconText || 'RP'}</div>
+        <div>
+          <span>{cta.label || 'Placas RP'}</span>
+          <h2>{cta.title || 'Solicite atendimento pelo WhatsApp'}</h2>
+          <p>{cta.text || 'Executamos seu projeto com precisão, qualidade e acabamento profissional.'}</p>
+        </div>
+        <a href={whatsappHref} target="_blank" rel="nofollow noopener noreferrer">
+          {cta.buttonText || 'Fale conosco'}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(body) { background: #fff; }
+  .title-band {
+    margin-top: var(--navbar-height);
+    padding: 58px 0;
+    background: linear-gradient(115deg, var(--color-primary), var(--color-primary-light));
+    text-align: center;
+  }
+  .title-band h1 {
+    color: #fff;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1;
+  }
+  .catalog { padding: 78px 0 88px; }
+  .section-heading {
+    max-width: 720px;
+    margin: 0 auto 36px;
+    text-align: center;
+  }
+  .section-heading span {
+    color: var(--color-primary);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .section-heading h2 {
+    margin: 7px 0 10px;
+    color: #1e2938;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+  }
+  .section-heading p { color: #6c7583; }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px 28px;
+    align-items: stretch;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .service-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #dfe3e8;
+    background: #fff;
+    box-shadow: 0 9px 25px rgba(18, 39, 68, .09);
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(18, 39, 68, .15);
+  }
+  .service-image {
+    display: block;
+    height: 210px;
+    padding: 3px;
+    overflow: hidden;
+    background: #f1f3f5;
+  }
+  .service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+  }
+  .service-card:hover img { transform: scale(1.035); }
+  .service-body {
+    flex: 1;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px 24px 25px;
+    text-align: center;
+  }
+  .service-body h3 {
+    font-size: 1.2rem;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .service-body h3 a {
+    color: var(--color-primary-medium);
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+  .service-body h3 a:hover {
+    color: var(--color-primary-light);
+    text-decoration: none;
+  }
+  .service-body p {
+    color: #606873;
+    font-size: .9rem;
+    line-height: 1.55;
+  }
+  .service-more {
+    margin-top: auto;
+    padding-top: 18px;
+    color: var(--color-primary-light);
+    font-size: .9rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .service-more:hover { text-decoration: none; }
+  .empty-state {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+    border: 1px dashed #cfd7e1;
+    color: #64748b;
+    text-align: center;
+  }
+  .quote-section {
+    padding: 70px 0 82px;
+    border-top: 1px solid #edf0f4;
+  }
+  .quote-box {
+    max-width: 940px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 34px;
+    border-radius: 7px;
+    background: linear-gradient(110deg, var(--color-primary-medium), var(--color-primary-light));
+    color: #fff;
+    box-shadow: 0 13px 30px rgba(var(--color-primary-rgb), .25);
+  }
+  .quote-mark {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #fff;
+    transform: rotate(45deg);
+    font-weight: 900;
+  }
+  .quote-box span {
+    color: var(--color-primary-lighter);
+    font-size: .76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .quote-box h2 {
+    color: #fff;
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    margin: 2px 0;
+  }
+  .quote-box p { color: rgba(255, 255, 255, .72); font-size: .82rem; }
+  .quote-box > a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 19px;
+    border-radius: 5px;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quote-box { grid-template-columns: auto 1fr; }
+    .quote-box > a { grid-column: 1 / -1; justify-self: center; }
+  }
+  @media (max-width: 620px) {
+    .title-band { padding: 45px 0; }
+    .catalog { padding: 60px 0; }
+    .service-grid { grid-template-columns: 1fr; max-width: 380px; }
+    .service-image { height: 235px; }
+    .quote-box { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .quote-mark { width: 52px; height: 52px; }
+  }
+</style>

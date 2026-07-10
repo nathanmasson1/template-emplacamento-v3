@@ -1,0 +1,14 @@
+---
+export const prerender = false;
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import SettingsRelatedPosts from '../../plugins/related-posts/SettingsRelatedPosts';
+---
+
+<AdminLayout title="Related Posts" activeSection="plugins">
+  <div class="mb-8">
+    <a href="/admin/plugins" class="mb-3 inline-flex text-sm font-bold text-violet-700 hover:text-violet-800">← Voltar para plugins</a>
+    <h1 class="text-2xl font-bold text-slate-900">Related Posts</h1>
+    <p class="mt-1 text-slate-500">Ative e defina quantos artigos relacionados aparecem ao final de cada post.</p>
+  </div>
+  <SettingsRelatedPosts client:load />
+</AdminLayout>

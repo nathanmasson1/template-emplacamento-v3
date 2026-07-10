@@ -1,0 +1,9 @@
+---
+export const prerender = false;
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import OndeAtendemosEditor from '../../components/admin/OndeAtendemosEditor';
+---
+
+<AdminLayout title="Onde Atendemos" activeSection="onde-atendemos">
+  <OndeAtendemosEditor client:load />
+</AdminLayout>

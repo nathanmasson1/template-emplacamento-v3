@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1708 414" role="img" aria-labelledby="title desc">
+  <title id="title">RP Placas Ribeirão Preto</title>
+  <desc id="desc">Logo vetorizada com RP grande, Placas em azul e Ribeirão Preto em preto.</desc>
+  <rect width="1708" height="414" fill="none"/>
+
+  <g font-family="Arial Black, Impact, Outfit, Arial, sans-serif" font-weight="900">
+    <text
+      x="38"
+      y="352"
+      font-size="386"
+      letter-spacing="-18"
+      fill="#071526"
+      transform="scale(1.02 1)">RP</text>
+
+    <text
+      x="663"
+      y="248"
+      font-size="234"
+      letter-spacing="-3"
+      fill="#0b4fa3">PLACAS</text>
+
+    <text
+      x="667"
+      y="356"
+      font-size="98"
+      letter-spacing="5"
+      fill="#000000">RIBEIRÃO PRETO</text>
+  </g>
+</svg>

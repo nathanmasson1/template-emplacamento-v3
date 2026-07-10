@@ -1,0 +1,72 @@
+{
+  "seo": {
+    "title": "Sobre Nós",
+    "description": "Conheça a Placas RP, empresa local de atendimento para placas veiculares padrão Mercosul em Ribeirão Preto - SP.",
+    "image": "/images/placas-rp-atendimento.jpg"
+  },
+  "hero": {
+    "label": "Sobre a empresa",
+    "title": "Sobre Nós",
+    "subtitle": "Atendimento local para placas veiculares e emplacamento Mercosul em Ribeirão Preto - SP.",
+    "image": "/images/placas-rp-atendimento.jpg",
+    "imageAlt": "Atendimento Placas RP"
+  },
+  "intro": {
+    "paragraphs": [
+      "A Placas RP nasceu para facilitar o atendimento de quem precisa resolver placas veiculares em Ribeirão Preto, com comunicação objetiva e orientação desde o primeiro contato.",
+      "Atendemos solicitações relacionadas a placas padrão Mercosul para carro, moto, utilitários, segunda via, troca de padrão e primeiro emplacamento.",
+      "Nosso compromisso é oferecer um processo mais claro, com conferência de informações e atenção aos detalhes na instalação da placa."
+    ],
+    "closingText": "Entre em contato agora e solicite orientação para sua placa veicular.",
+    "closingLinkText": "Entre em contato",
+    "closingLinkHref": "#contato"
+  },
+  "blocks": {
+    "title": "Como trabalhamos",
+    "image": "/images/homem-instalalando-placa-mercosul-ribeirao-preto.jpg",
+    "imageAlt": "Instalação de placa Mercosul",
+    "items": [
+      {
+        "name": "Atendimento objetivo",
+        "description": "Você informa sua necessidade e recebe orientação inicial sobre documentos, etapas e disponibilidade."
+      },
+      {
+        "name": "Foco local",
+        "description": "Atendimento voltado para Ribeirão Preto - SP, com comunicação direta pelo WhatsApp."
+      },
+      {
+        "name": "Cuidado na instalação",
+        "description": "A fixação da placa considera alinhamento, acabamento e segurança no uso diário do veículo."
+      },
+      {
+        "name": "Serviços variados",
+        "description": "Atendemos carro, moto, utilitários, segunda via, troca de padrão Mercosul e orientação para 0 km."
+      }
+    ]
+  },
+  "disk": {
+    "iconText": "RP",
+    "label": "Placas Mercosul",
+    "title": "Atendimento rápido e claro.",
+    "text": "Chame no WhatsApp, informe sua situação e receba a orientação para o próximo passo.",
+    "buttonText": "Fale conosco",
+    "buttonHref": "https://wa.me/5516999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20Placas%20RP%20e%20preciso%20de%20atendimento%20para%20placa%20veicular%20padr%C3%A3o%20Mercosul%20em%20Ribeir%C3%A3o%20Preto.",
+    "phone": "(16) 99999-9999"
+  },
+  "contact": {
+    "image": "/images/placas-rp-atendimento.jpg",
+    "imageAlt": "Atendimento para placas veiculares em Ribeirão Preto",
+    "label": "Entre em contato",
+    "title": "Precisa de placa veicular em Ribeirão Preto?",
+    "paragraphs": [
+      "Envie uma mensagem pelo WhatsApp com o tipo do veículo e o serviço que você precisa.",
+      "A equipe orienta sobre documentos, disponibilidade e próximos passos."
+    ],
+    "emailLabel": "E-mail",
+    "emailText": "",
+    "email": "contato@placasrp.com.br",
+    "emailNote": "Responderemos o mais rápido possível.",
+    "phoneLabel": "Telefone",
+    "phone": "(16) 99999-9999"
+  }
+}

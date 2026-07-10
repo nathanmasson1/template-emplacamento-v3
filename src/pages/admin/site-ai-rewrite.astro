@@ -1,0 +1,17 @@
+---
+export const prerender = false;
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import SiteAiRewritePlugin from '../../components/admin/SiteAiRewritePlugin';
+---
+
+<AdminLayout title="Reescrever Site com IA" activeSection="plugins">
+    <div class="mb-8">
+        <a href="/admin/plugins" class="mb-3 inline-flex text-sm font-bold text-violet-700 hover:text-violet-800">
+            Voltar para plugins
+        </a>
+        <h1 class="text-2xl font-bold text-slate-900">Reescrever Site com IA</h1>
+        <p class="text-slate-500 mt-1">Gere textos para Home, Sobre, Contato, Onde Atendemos, Servicos ou Legal a partir do nome, nicho, contato, endereco e servicos.</p>
+    </div>
+
+    <SiteAiRewritePlugin client:load />
+</AdminLayout>

@@ -1,0 +1,9 @@
+---
+export const prerender = false;
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import ServicosEditor from '../../components/admin/ServicosEditor';
+---
+
+<AdminLayout title="Servicos" activeSection="servicos">
+    <ServicosEditor client:load />
+</AdminLayout>

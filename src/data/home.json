@@ -1,0 +1,284 @@
+{
+  "seo": {
+    "title": "Placas RP | Emplacamento Mercosul em Ribeirão Preto",
+    "description": "Atendimento para placas veiculares padrão Mercosul em Ribeirão Preto - SP. Carro, moto, utilitários, segunda via e orientação documental.",
+    "image": "/images/rp-placas-instacalacao-de-placas-mercosul-ribeirao-preto-sp.jpg"
+  },
+  "contactInfo": {
+    "whatsappMessage": "Olá! Vim pelo site Placas RP e preciso de atendimento para placa veicular padrão Mercosul em Ribeirão Preto.",
+    "city": "Ribeirão Preto",
+    "region": "SP"
+  },
+  "hero": {
+    "label": "Placas veiculares padrão Mercosul em Ribeirão Preto",
+    "title": "Emplacamento Mercosul em Ribeirão Preto",
+    "subtitle": "Em Ribeirão Preto, agora você pode contar com a praticidade e eficiência da RP Placas.  Placas padrão Mercosul para veículos novos e usados.",
+    "image": "/images/rp-placas-instacalacao-de-placas-mercosul-ribeirao-preto-sp-2.jpg",
+    "imageAlt": "Atendimento para placa Mercosul em Ribeirão Preto",
+    "buttonText": "Entrar em contato no WhatsApp",
+    "whatsappMessage": "Olá! Vim pelo site Placas RP e preciso de atendimento para placa veicular padrão Mercosul em Ribeirão Preto.",
+    "badges": [
+      {
+        "title": "Pagamento Facilitado",
+        "text": "Cartão de Crédito, Cartão de Débito, Pix"
+      },
+      {
+        "title": "Horários Flexíveis",
+        "text": "Realize o emplacamento conosco sem agendamento prévio"
+      },
+      {
+        "title": "Serviço Completo",
+        "text": "Suporte e atendimento personalizado"
+      }
+    ]
+  },
+  "services": {
+    "label": "Serviços",
+    "title": "Serviços de Emplacamento em Ribeirão Preto - SP",
+    "subtitle": "Soluções para quem precisa emplacar, substituir ou solicitar segunda via de placa em Ribeirão Preto.",
+    "buttonText": "Ver detalhes",
+    "moreButtonText": "Ver todos os serviços"
+  },
+  "ctaTop": {
+    "iconText": "RP",
+    "label": "Placas RP",
+    "title": "Precisa resolver sua placa hoje?",
+    "text": "Chame no WhatsApp, informe seu veículo e receba a orientação inicial para o seu caso.",
+    "buttonText": "Falar no WhatsApp"
+  },
+  "about": {
+    "label": "Quem somos",
+    "title": "Emplacamento de carros, motos, caminhões e utilitários em Ribeirão Preto",
+    "image": "/images/placas-rp-atendimento.jpg",
+    "imageAlt": "Atendimento Placas RP em Ribeirão Preto",
+    "experienceTitle": "Mercosul",
+    "experienceText": "placas veiculares com orientação",
+    "paragraphs": [
+      "A Placas RP atende proprietários de veículos em Ribeirão Preto que precisam de placas padrão Mercosul com orientação simples e atendimento direto.",
+      "Nosso foco é facilitar o processo: entender sua necessidade, conferir as informações e indicar os próximos passos para emplacamento, segunda via ou troca de placa."
+    ],
+    "bullets": [
+      "Atendimento para carro, moto, utilitários e caminhões",
+      "Orientação sobre documentos conforme o tipo de solicitação",
+      "Comunicação rápida por WhatsApp"
+    ],
+    "buttonText": "Conhecer os serviços"
+  },
+  "mercosulChanges": {
+    "label": "Principais mudanças",
+    "title": "Quais são as alterações no padrão Mercosul?",
+    "image": "/images/padrao-mercosul-placa.jpg",
+    "imageAlt": "Diagrama com itens de segurança da placa Mercosul",
+    "paragraphs": [
+      "A placa Mercosul se diferencia do antigo modelo cinza por incorporar diversos recursos de segurança, como QR Code, hot stamp e elementos exclusivos de identificação. Esses itens aumentam a rastreabilidade da placa e tornam muito mais difícil a ocorrência de clonagens e falsificações.",
+      "Além dos recursos de segurança, o padrão Mercosul oferece um número maior de combinações alfanuméricas, proporciona uma identidade visual mais uniforme e torna a identificação dos veículos mais prática e eficiente em todo o Brasil."
+    ]
+  },
+  "mandatoryPlates": {
+    "label": "Emplacamento obrigatório",
+    "title": "Quem deve emplacar?",
+    "image": "/images/modelos-e-cores-de-placas-mercosul.jpg",
+    "imageAlt": "Modelos e cores de placas Mercosul para diferentes categorias de veículos",
+    "items": [
+      {
+        "title": "Veículos novos",
+        "text": "todos os veículos novos devem ser emplacados com o padrão Mercosul desde o primeiro registro."
+      },
+      {
+        "title": "Placas danificadas, perdidas ou furtadas",
+        "text": "em situações de placa danificada, perdida ou furtada, é necessário realizar a troca pelo novo modelo Mercosul."
+      },
+      {
+        "title": "Troca de município",
+        "text": "ao trocar de município, o proprietário precisa fazer a substituição pela nova placa, quando essa troca for necessária."
+      },
+      {
+        "title": "Troca de categoria",
+        "text": "quando houver mudança de categoria do veículo, é necessário fazer a troca para a placa Mercosul."
+      },
+      {
+        "title": "Troca voluntária",
+        "text": "proprietários também podem optar pelo emplacamento de forma voluntária, buscando melhorias estéticas, segurança adicional ou prevenção."
+      }
+    ]
+  },
+  "benefits": {
+    "items": [
+      {
+        "icon": "quality",
+        "title": "Qualidade",
+        "text": "Placas de qualidade e durabilidade com película 3M reconhecida mundialmente."
+      },
+      {
+        "icon": "price",
+        "title": "Preço Justo",
+        "text": "Preço justo e alta qualidade no produto e serviço oferecidos."
+      },
+      {
+        "icon": "payment",
+        "title": "Pagamento Facilitado",
+        "text": "Pagamento em dinheiro, cartão de débito, cartão crédito e PIX."
+      },
+      {
+        "icon": "speed",
+        "title": "Agilidade",
+        "text": "Estampagem imediata após confirmação de pagamento para emissão do CRLV no prazo adequado."
+      },
+      {
+        "icon": "location",
+        "title": "Ótima Localização",
+        "text": "Fácil acesso para carros e caminhões. Estamos na Rua A."
+      }
+    ]
+  },
+  "reviews": {
+    "label": "Avaliações",
+    "title": "Avaliações da RP Placas",
+    "subtitle": "Depoimentos de clientes da RP Placas que instalaram placas Mercosul conosco em Ribeirão Preto - SP.",
+    "ratingTitle": "EXCELENTE",
+    "aggregateRating": 5,
+    "reviewCount": 8,
+    "reviewCountPrefix": "Com base em",
+    "reviewCountSuffix": "avaliações",
+    "platformName": "Google",
+    "platformUrl": "",
+    "items": [
+      {
+        "name": "Mariana Costa",
+        "role": "Placa Mercosul",
+        "photo": "/images/mariana.jpg",
+        "rating": 5,
+        "reviewUrl": "",
+        "text": "Atendimento rápido pelo WhatsApp e orientação bem clara sobre os documentos para fazer a placa Mercosul."
+      },
+      {
+        "name": "Roberto Almeida",
+        "role": "Segunda via de placa",
+        "photo": "/images/roberto.jpg",
+        "rating": 5,
+        "reviewUrl": "",
+        "text": "Precisei de segunda via e fui bem orientado desde o primeiro contato. O atendimento foi direto e organizado."
+      },
+      {
+        "name": "Fernanda Lima",
+        "role": "Emplacamento de carro",
+        "photo": "/images/fernanda.jpg",
+        "rating": 5,
+        "reviewUrl": "",
+        "text": "Expliquei meu caso e recebi as informações certinhas para dar andamento no emplacamento do carro."
+      },
+      {
+        "name": "Carlos Henrique",
+        "role": "Atendimento em Ribeirão Preto",
+        "photo": "/images/carlos.jpg",
+        "rating": 5,
+        "reviewUrl": "",
+        "text": "Equipe atenciosa, preço justo e comunicação fácil. Recomendo para quem precisa resolver placa em Ribeirão Preto."
+      },
+      {
+        "name": "Juliana Martins",
+        "role": "Placa para moto",
+        "photo": "/images/juliana.jpg",
+        "rating": 5,
+        "reviewUrl": "",
+        "text": "Fui atendida com rapidez para tirar dúvidas sobre a placa da moto. Processo simples e bem explicado."
+      },
+      {
+        "name": "Paulo Sergio",
+        "role": "Troca de placa",
+        "photo": "/images/paulo.jpg",
+        "rating": 5,
+        "reviewUrl": "",
+        "text": "Precisava trocar a placa e recebi orientação objetiva sobre o que seria necessário para o meu caso."
+      },
+      {
+        "name": "Aline Pereira",
+        "role": "Veículo novo",
+        "photo": "/images/aline.jpg",
+        "rating": 5,
+        "reviewUrl": "",
+        "text": "Atendimento prático para entender o emplacamento do veículo novo. Gostei da agilidade nas respostas."
+      },
+      {
+        "name": "Eduardo Rocha",
+        "role": "Utilitário",
+        "photo": "/images/eduardo.jpg",
+        "rating": 5,
+        "reviewUrl": "",
+        "text": "Atendimento bom para placa de utilitário, com explicação clara sobre prazos e próximos passos."
+      }
+    ],
+    "enabled": true
+  },
+  "delivery": {
+    "label": "Emplacamento delivery",
+    "title": "Emplacamos seu veículo",
+    "highlight": "na hora!",
+    "text": "Está sem tempo de vir até a nossa loja? A Placas RP facilita o atendimento e orienta a entrega da sua placa com agilidade e segurança.",
+    "image": "/images/emplacamento-delivery-motoboy-ia.jpg",
+    "imageAlt": "Motoboy entregando placa veicular em Ribeirão Preto",
+    "callout": "Entre em contato conosco agora e emplacamos seu veículo!",
+    "buttonText": "Quero emplacar meu veículo agora!",
+    "items": [
+      "Atendimento em Ribeirão Preto e região",
+      "Serviço rápido, seguro e sem burocracia",
+      "Carro, moto, utilitários, segunda via e troca para Mercosul",
+      "Orientação clara para cada tipo de emplacamento"
+    ]
+  },
+  "blog": {
+    "label": "Blog",
+    "title": "Dicas sobre placas e emplacamento",
+    "subtitle": "Conteúdos rápidos para ajudar você a entender documentos, prazos e cuidados com placas veiculares.",
+    "buttonText": "Ver todos os conteúdos",
+    "buttonHref": "/blog",
+    "emptyTitle": "Nenhum conteúdo publicado ainda",
+    "emptyText": "Quando houver posts publicados, eles aparecerão aqui automaticamente."
+  },
+  "faq": {
+    "label": "Perguntas frequentes",
+    "title": "Dúvidas comuns sobre emplacamento Mercosul",
+    "subtitle": "Respostas objetivas para quem precisa resolver placa veicular em Ribeirão Preto.",
+    "items": [
+      {
+        "question": "Quais veículos precisam usar a placa padrão mercosul?",
+        "answer": "A placa no padrão Mercosul é obrigatória para veículos novos e também para automóveis usados que passem por situações como transferência de propriedade, mudança de município de registro, alteração de categoria, perda, roubo, furto ou substituição de placas danificadas ou com identificação comprometida."
+      },
+      {
+        "question": "O emplacamento é realizado na hora?",
+        "answer": "Sim. Basta comparecer à nossa unidade que realizamos o emplacamento de forma ágil. Se você não puder ir até a loja, disponibilizamos o envio da placa por motoboy, garantindo praticidade, rapidez e segurança na entrega."
+      },
+      {
+        "question": "É necessário agendar um horário para realizar o emplacamento?",
+        "answer": "Não. Você pode comparecer diretamente à nossa loja, sem necessidade de agendamento, e o emplacamento será realizado no momento do atendimento. Se não puder se deslocar até a unidade, também oferecemos o envio da placa por motoboy, com rapidez, segurança e praticidade."
+      },
+      {
+        "question": "Quais documentos ou informações são necessários para realizar o emplacamento do veículo?",
+        "answer": "Para efetuar o emplacamento, basta informar a placa do veículo e o número do RENAVAM ou do chassi. Com esses dados, nossa equipe realiza todo o processo de forma rápida e eficiente."
+      },
+      {
+        "question": "Em quanto tempo a placa fica pronta?",
+        "answer": "A confecção da placa é realizada na hora. Basta comparecer à nossa loja para que o emplacamento seja feito rapidamente. Se você não puder ir até a unidade, também oferecemos o envio da placa por motoboy, proporcionando uma entrega ágil, prática e segura."
+      },
+      {
+        "question": "Vocês emitem a segunda via da placa em casos de perda, roubo ou danos?",
+        "answer": "Sim. Realizamos a emissão da segunda via da placa para veículos em casos de perda, furto, roubo ou quando a placa estiver danificada. Nossa equipe cuida de todo o procedimento necessário, seguindo as exigências do Detran, para que o novo emplacamento seja realizado com rapidez e segurança."
+      },
+      {
+        "question": "Vocês vendem suporte para placas de carro e moto?",
+        "answer": "Sim. Disponibilizamos suportes para placas de carros e motocicletas. Além de proporcionar uma instalação mais segura, o suporte ajuda a proteger a placa contra danos e quebras, especialmente nas motos, onde as vibrações e trepidações durante o uso são mais intensas."
+      },
+      {
+        "question": "O serviço é autorizado pelo Detran?",
+        "answer": "Sim. Somos uma empresa credenciada para realizar o emplacamento de veículos, utilizando placas e materiais homologados e seguindo todas as normas e exigências estabelecidas pelo Detran, garantindo um serviço seguro, regular e em conformidade com a legislação."
+      }
+    ]
+  },
+  "ctaBottom": {
+    "iconText": "RP",
+    "label": "Atendimento em Ribeirão Preto",
+    "title": "Fale com a Placas RP pelo WhatsApp",
+    "text": "Envie uma mensagem com o tipo do veículo e o serviço que você precisa.",
+    "buttonText": "Solicitar atendimento"
+  }
+}

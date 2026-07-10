@@ -1,0 +1,98 @@
+{
+    "metaPixel": {
+        "pixelId": ""
+    },
+    "socialShare": {
+        "enabled": true,
+        "sectionTitle": "Compartilhe nas redes sociais",
+        "platforms": [
+            "facebook",
+            "twitter",
+            "whatsapp",
+            "telegram",
+            "linkedin",
+            "pinterest"
+        ],
+        "style": "icon"
+    },
+    "whatsappLeads": {
+        "enabled": true,
+        "title": "Fale agora pelo WhatsApp",
+        "fieldTitle": "Insira seu telefone",
+        "buttonText": "Iniciar conversa",
+        "logo": ""
+    },
+    "cookieConsent": {
+        "enabled": true,
+        "headline": "Privacidade e Cookies",
+        "description": "Utilizamos cookies para melhorar sua experiência. Ao clicar em \"Aceitar\", você concorda com nossa política de privacidade.",
+        "buttonAccept": "Aceitar",
+        "buttonReject": "Ler Política",
+        "rejectUrl": "/privacidade",
+        "position": "bottom"
+    },
+    "seo": {
+        "enabled": true,
+        "orgName": "Placas RP",
+        "orgLogo": "/uploads/placas-rp-logo",
+        "sameAs": [],
+        "businessSchemaType": "LocalBusiness",
+        "businessSchemaCustomType": "",
+        "articleSchema": true,
+        "breadcrumbSchema": true,
+        "websiteSchema": true
+    },
+    "neighborhoodPages": {
+        "enabled": true,
+        "basePath": "/bairros",
+        "titleTemplate": "Placas Mercosul em {bairro}, {cidade} - {estado}",
+        "descriptionTemplate": "Atendimento para placas veiculares padrão Mercosul em {bairro}, {cidade} - {estado}.",
+        "introTemplate": "Precisa de placa veicular em {bairro}? A Placas RP orienta motoristas em {cidade} - {estado}.",
+        "ctaTitle": "Solicite atendimento em {bairro}",
+        "ctaText": "Chame no WhatsApp, informe o bairro {bairro}, o tipo do veículo e o serviço desejado.",
+        "ctaButtonText": "Falar no WhatsApp",
+        "availabilityText": "O atendimento depende da disponibilidade por endereço, tipo de veículo, documentação e agenda.",
+        "infoPanelText": "Atendimento para placas veiculares conforme disponibilidade da equipe.",
+        "serviceSectionLabel": "Serviços disponíveis",
+        "serviceSectionText": "Veja os serviços disponíveis para atendimento em {bairro}, {cidade} - {estado}.",
+        "heroButtonText": "Falar no WhatsApp",
+        "heroButtonHref": "https://wa.me/5516999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20Placas%20RP%20e%20preciso%20de%20atendimento%20para%20placa%20veicular%20padr%C3%A3o%20Mercosul%20em%20Ribeir%C3%A3o%20Preto.",
+        "city": "Ribeirão Preto",
+        "region": "SP"
+    },
+    "relatedPosts": {
+        "enabled": true,
+        "count": 3
+    },
+    "adsense": {
+        "publisherId": ""
+    },
+    "redirects": {
+        "enabled": true
+    },
+    "ai": {
+        "provider": "openai",
+        "apiKey": "",
+        "pexelsApiKey": ""
+    },
+    "searchConsole": {
+        "verificationTag": "",
+        "siteUrl": "https://placasrp.com.br",
+        "serviceAccountJson": ""
+    },
+    "affiliates": {
+        "enabled": false,
+        "amazonTag": "",
+        "defaultButtonText": "Ver oferta",
+        "buttonColor": "#0057c2",
+        "showPrices": false,
+        "showRatings": false,
+        "showProscons": false,
+        "showBadges": false,
+        "disclaimer": "",
+        "showDisclaimer": false
+    },
+    "googleTag": {
+        "tags": []
+    }
+}

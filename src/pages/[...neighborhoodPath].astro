@@ -1,0 +1,775 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { readData } from '../lib/readData';
+import { getBusinessSchemaType } from '../lib/businessSchema';
+import { buildWhatsappHref, normalizeBrazilWhatsappNumber } from '../lib/whatsapp';
+import {
+  getNeighborhoodPageContent,
+  getNeighborhoodPages,
+  getNeighborhoodPagesConfig,
+} from '../lib/neighborhoodPages';
+
+const config = getNeighborhoodPagesConfig();
+const site = readData<any>('siteConfig.json', {});
+const home = readData<any>('home.json', {});
+const ondeAtendemos = readData<any>('ondeAtendemos.json', {});
+const pluginsConfig = readData<any>('pluginsConfig.json', {});
+const businessSchemaType = getBusinessSchemaType(pluginsConfig);
+const requestedUrlPathname = Astro.url.pathname;
+const requestedPath = String(Astro.params.neighborhoodPath || '').replace(/^\/+|\/+$/g, '');
+const servicePage = readData<any>('servicos.json', {});
+const requestedService = (servicePage.services?.items || []).find(
+  (item: any) => item.enabled !== false && item.slug === requestedPath
+);
+const serviceItems = (servicePage.services?.items || []).filter((item: any) => item.enabled !== false && item.slug);
+
+function compactText(value: any) {
+  return String(value || '').replace(/\s+/g, ' ').trim();
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function hasHtml(value: string) {
+  return /<\/?[a-z][\s\S]*>/i.test(value);
+}
+
+function richTextToHtml(value: any) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  if (hasHtml(text)) return text;
+
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+    .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+    .join('');
+}
+
+function richHeadingToHtml(value: any) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  if (!hasHtml(text)) return `<h2>${escapeHtml(text).replace(/\n/g, '<br>')}</h2>`;
+
+  const singleParagraph = text.match(/^<p(?:\s[^>]*)?>([\s\S]*)<\/p>$/i);
+  if (singleParagraph && !/<\/p>\s*<p/i.test(text)) {
+    return `<h2>${singleParagraph[1]}</h2>`;
+  }
+
+  return text;
+}
+
+function composeMainContentHtml(content: any, contentTitle: any, intro: any, bodyText: any) {
+  const unifiedContent = richTextToHtml(content);
+  if (unifiedContent) return unifiedContent;
+
+  return [
+    richHeadingToHtml(contentTitle),
+    richTextToHtml(intro),
+    richTextToHtml(bodyText),
+  ].filter(Boolean).join('');
+}
+
+function getLocalServiceLabel(...values: any[]) {
+  for (const value of values) {
+    const label = compactText(value)
+      .replace(/\s+em\s+.+$/i, '')
+      .replace(/\s+no\s+bairro\s+.+$/i, '')
+      .replace(/\s+na\s+regiao\s+.+$/i, '')
+      .replace(/\s+-\s+.+$/i, '')
+      .replace(/\s*\|\s*.+$/i, '')
+      .trim();
+
+    if (label) return label;
+  }
+
+  return 'Servicos';
+}
+
+if (requestedService) {
+  return Astro.rewrite(`/_service/${requestedService.slug}`);
+}
+
+const neighborhoodPages = getNeighborhoodPages();
+const neighborhood = neighborhoodPages.find((item) => item.url.replace(/^\/+|\/+$/g, '') === requestedPath);
+const requestedSegments = requestedPath.split('/').filter(Boolean);
+const requestedSlug = requestedSegments[requestedSegments.length - 1] || '';
+const friendlyNeighborhood = neighborhoodPages.find((item) => item.slug === requestedSlug);
+const looksLikeLegacyNeighborhoodUrl = /[{}]/.test(requestedPath) || /%7b|%7d/i.test(requestedPath) || requestedPath.startsWith('atendimento/');
+
+if (!neighborhood && friendlyNeighborhood && looksLikeLegacyNeighborhoodUrl) {
+  return Astro.redirect(friendlyNeighborhood.url, 301);
+}
+
+if (!config.enabled || !neighborhood) {
+  return Astro.redirect('/onde-atendemos');
+}
+
+if (requestedUrlPathname.length > 1 && requestedUrlPathname.endsWith('/')) {
+  return Astro.redirect(`${neighborhood.url}${Astro.url.search}`, 301);
+}
+
+const city = config.city || home.contactInfo?.city || 'Ribeirao Preto';
+const region = config.region || home.contactInfo?.region || 'SP';
+const phoneDisplay = site.contact?.phone || home.contactInfo?.phoneDisplay || site.phone || '(16) 99999-9999';
+const phoneDigits = normalizeBrazilWhatsappNumber(site.contact?.whatsapp || site.contact?.phone || phoneDisplay);
+const serviceLabel = getLocalServiceLabel(
+  ondeAtendemos.hero?.title,
+  servicePage.intro?.title,
+  servicePage.seo?.title,
+  servicePage.services?.title,
+  site.description
+);
+const serviceLabelLower = serviceLabel.toLocaleLowerCase('pt-BR');
+const whatsappMessage = `Olá! Quero atendimento para ${serviceLabelLower} no bairro ${neighborhood.name}, em ${city}.`;
+const whatsappHref = buildWhatsappHref(site.contact || { phone: phoneDisplay }, whatsappMessage);
+const heroImage = ondeAtendemos.hero?.image || home.hero?.image || '/images/placas-rp-hero.png';
+const socialImage = ondeAtendemos.seo?.image || heroImage;
+const pageContent = getNeighborhoodPageContent(neighborhood, config, city, region, site.name);
+const heroButtonHref = whatsappHref;
+const title = pageContent.title;
+const description = pageContent.description;
+const mainContentHtml = composeMainContentHtml(
+  pageContent.mainContent,
+  pageContent.contentTitle || `${serviceLabel} no bairro ${neighborhood.name}`,
+  pageContent.intro,
+  pageContent.bodyText,
+);
+const availabilityTextHtml = richTextToHtml(pageContent.availabilityText);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  description,
+  provider: {
+    '@type': businessSchemaType,
+    name: site.name || 'Placas RP',
+    telephone: phoneDisplay,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: city,
+      addressRegion: region,
+      addressCountry: 'BR',
+    },
+  },
+  areaServed: {
+    '@type': 'Place',
+    name: neighborhood.name,
+  },
+  serviceType: serviceLabel,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={socialImage}
+  canonicalURL={neighborhood.url}
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Onde Atendemos', url: '/onde-atendemos/' },
+    { name: neighborhood.name, url: neighborhood.url },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+
+  <section class="neighborhood-hero">
+    <div class="neighborhood-hero-bg" aria-hidden="true">
+      <img src={heroImage} alt="" />
+    </div>
+    <div class="neighborhood-hero-overlay" aria-hidden="true"></div>
+    <div class="container neighborhood-hero-inner">
+      <a class="back-link" href="/onde-atendemos">Onde atendemos</a>
+      <span class="section-kicker">Bairro atendido</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <div class="hero-actions">
+        <a class="btn-primary whatsapp-link" href={heroButtonHref} target="_blank" rel="nofollow noopener noreferrer">{pageContent.heroButtonText}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="neighborhood-content">
+    <div class="container content-grid">
+      <article class="content-copy">
+        <span class="section-kicker">Atendimento local</span>
+        {mainContentHtml && <div class="content-main-rich" set:html={mainContentHtml} />}
+        {availabilityTextHtml && <div class="content-rich-text" set:html={availabilityTextHtml} />}
+      </article>
+
+      <aside class="info-panel">
+        <strong>{pageContent.infoPanelTitle}</strong>
+        <span>{pageContent.infoPanelLocation}</span>
+        {pageContent.infoPanelText && <p>{pageContent.infoPanelText}</p>}
+      </aside>
+    </div>
+  </section>
+
+  {serviceItems.length > 0 && (
+    <section class="service-posts-section">
+      <div class="container">
+        <div class="service-posts-heading">
+          <span class="section-kicker">{pageContent.serviceSectionLabel}</span>
+          <h2>{servicePage.services?.title || 'Servicos e Produtos'}</h2>
+          {pageContent.serviceSectionText && <p>{pageContent.serviceSectionText}</p>}
+        </div>
+
+        <div class="service-posts-grid">
+          {serviceItems.map((item: any) => (
+            <article class="service-post-card">
+              <a class="service-post-image" href={`/${item.slug}`}>
+                <img src={item.image || '/images/placas-rp-carro.png'} alt={item.imageAlt || item.title} loading="lazy" />
+              </a>
+              <div class="service-post-copy">
+                <span>{item.icon || 'RP'}</span>
+                <h3><a href={`/${item.slug}`}>{item.title}</a></h3>
+                <p>{item.text}</p>
+                <a class="service-post-link" href={`/${item.slug}`}>{servicePage.services?.buttonText || 'Saiba mais'}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="neighborhood-cta">
+    <div class="container cta-box">
+      <div>
+        <span class="section-kicker">Atendimento rápido</span>
+        <h2>{pageContent.ctaTitle}</h2>
+        <p>{pageContent.ctaText}</p>
+      </div>
+      <a class="btn-dark whatsapp-link" href={whatsappHref} target="_blank" rel="nofollow noopener noreferrer">{pageContent.ctaButtonText}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(body) {
+    background: #fff;
+  }
+
+  .neighborhood-hero {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--navbar-height) + 58px) 0 76px;
+    overflow: hidden;
+    background: var(--color-bg-dark);
+  }
+
+  .neighborhood-hero-bg,
+  .neighborhood-hero-bg img,
+  .neighborhood-hero-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .neighborhood-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .neighborhood-hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(var(--color-dark-rgb), 0.92), rgba(var(--color-dark-rgb), 0.7) 52%, rgba(var(--color-dark-rgb), 0.24)),
+      linear-gradient(0deg, rgba(var(--color-dark-rgb), 0.42), rgba(var(--color-dark-rgb), 0.08));
+  }
+
+  .neighborhood-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--container-max);
+    color: #fff;
+  }
+
+  .back-link,
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary-light);
+    font-size: 0.82rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+
+  .back-link {
+    margin-bottom: 18px;
+  }
+
+  .back-link:hover {
+    color: var(--color-primary-lighter);
+  }
+
+  .section-kicker {
+    margin-bottom: 16px;
+  }
+
+  .section-kicker::before {
+    content: '';
+    width: 28px;
+    height: 3px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .neighborhood-hero h1 {
+    max-width: 880px;
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 3.55rem;
+    line-height: 1.06;
+    letter-spacing: 0;
+    margin-bottom: 18px;
+  }
+
+  .neighborhood-hero p {
+    max-width: 720px;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 1.15rem;
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-dark {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 8px;
+    padding: 0 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+
+  .whatsapp-link::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.52 3.48A11.9 11.9 0 0 0 12.06 0C5.5 0 .18 5.31.18 11.87c0 2.09.55 4.14 1.59 5.94L.08 24l6.34-1.66a11.9 11.9 0 0 0 5.64 1.43h.01c6.55 0 11.88-5.32 11.88-11.88 0-3.17-1.23-6.15-3.43-8.41ZM12.07 21.77h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.22-3.76.99 1-3.67-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.42-.07-.12-.27-.19-.57-.34Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.52 3.48A11.9 11.9 0 0 0 12.06 0C5.5 0 .18 5.31.18 11.87c0 2.09.55 4.14 1.59 5.94L.08 24l6.34-1.66a11.9 11.9 0 0 0 5.64 1.43h.01c6.55 0 11.88-5.32 11.88-11.88 0-3.17-1.23-6.15-3.43-8.41ZM12.07 21.77h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.22-3.76.99 1-3.67-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.42-.07-.12-.27-.19-.57-.34Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+    box-shadow: 0 14px 34px rgba(var(--color-accent-rgb), 0.22);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-dark);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .btn-secondary:hover {
+    color: #fff;
+    border-color: var(--color-primary-light);
+  }
+
+  .neighborhood-content {
+    padding: 88px 0 96px;
+    background: #fff;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 46px;
+    align-items: start;
+  }
+
+  .content-copy {
+    max-width: 820px;
+  }
+
+  .content-copy .section-kicker {
+    color: var(--color-primary);
+  }
+
+  .content-copy h2,
+  :global(.content-main-rich > h2:first-child) {
+    font-family: var(--font-heading);
+    color: #152033;
+    font-size: 2.35rem;
+    line-height: 1.16;
+    letter-spacing: 0;
+    margin-bottom: 18px;
+  }
+
+  .content-copy p,
+  :global(.content-main-rich p),
+  :global(.content-rich-text p) {
+    color: #5e697b;
+    font-size: 1.07rem;
+    line-height: 1.8;
+  }
+
+  .content-copy p + p,
+  :global(.content-main-rich p + p),
+  :global(.content-main-rich ul + p),
+  :global(.content-main-rich ol + p),
+  :global(.content-rich-text p + p),
+  :global(.content-rich-text ul + p),
+  :global(.content-rich-text ol + p) {
+    margin-top: 16px;
+  }
+
+  :global(.content-main-rich h2),
+  :global(.content-rich-text h2) {
+    color: #152033;
+    font-family: var(--font-heading);
+    font-size: 1.68rem;
+    line-height: 1.22;
+    margin: 30px 0 12px;
+  }
+
+  :global(.content-main-rich h3),
+  :global(.content-rich-text h3) {
+    color: var(--color-primary-medium);
+    font-size: 1.2rem;
+    line-height: 1.34;
+    margin: 24px 0 10px;
+  }
+
+  :global(.content-main-rich ul),
+  :global(.content-main-rich ol),
+  :global(.content-rich-text ul),
+  :global(.content-rich-text ol) {
+    color: #5e697b;
+    font-size: 1.07rem;
+    line-height: 1.75;
+    margin: 16px 0 18px 24px;
+    padding-left: 4px;
+  }
+
+  :global(.content-main-rich ul),
+  :global(.content-rich-text ul) {
+    list-style: disc;
+  }
+
+  :global(.content-main-rich ol),
+  :global(.content-rich-text ol) {
+    list-style: decimal;
+  }
+
+  :global(.content-main-rich li),
+  :global(.content-rich-text li) {
+    margin-bottom: 8px;
+    padding-left: 4px;
+  }
+
+  :global(.content-main-rich a),
+  :global(.content-rich-text a) {
+    color: var(--color-primary);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  :global(.content-main-rich strong),
+  :global(.content-main-rich b),
+  :global(.content-rich-text strong),
+  :global(.content-rich-text b) {
+    color: #303945;
+    font-weight: 800;
+  }
+
+  .info-panel {
+    border-radius: 8px;
+    background: var(--color-primary-surface);
+    border: 1px solid var(--color-primary-surface);
+    padding: 28px;
+    position: sticky;
+    top: calc(var(--navbar-height) + 24px);
+  }
+
+  .info-panel strong {
+    display: block;
+    color: var(--color-primary-medium);
+    font-size: 1.45rem;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .info-panel span {
+    display: block;
+    color: var(--color-primary);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .info-panel p {
+    color: #5e697b;
+    line-height: 1.65;
+    margin-top: 16px;
+  }
+
+  .service-posts-section {
+    padding: 84px 0 92px;
+    background: #f8fbff;
+    border-top: 1px solid #e4e8ef;
+  }
+
+  .service-posts-heading {
+    max-width: 760px;
+    margin-bottom: 30px;
+  }
+
+  .service-posts-heading h2 {
+    color: #152033;
+    font-family: var(--font-heading);
+    font-size: 2.35rem;
+    line-height: 1.16;
+    letter-spacing: 0;
+    margin-bottom: 12px;
+  }
+
+  .service-posts-heading p {
+    color: #5e697b;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .service-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .service-post-card {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    border: 1px solid var(--color-primary-surface);
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(16, 37, 66, 0.07);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .service-post-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary-light);
+    box-shadow: 0 18px 42px rgba(16, 37, 66, 0.11);
+  }
+
+  .service-post-image {
+    display: block;
+    height: 190px;
+    overflow: hidden;
+    background: var(--color-primary-surface);
+  }
+
+  .service-post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 240ms ease;
+  }
+
+  .service-post-card:hover .service-post-image img {
+    transform: scale(1.035);
+  }
+
+  .service-post-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .service-post-copy > span {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--color-primary-surface);
+    color: var(--color-primary);
+    font-size: 0.82rem;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+
+  .service-post-card h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary-medium);
+    font-size: 1.22rem;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  .service-post-card h3 a {
+    color: inherit;
+  }
+
+  .service-post-card h3 a:hover {
+    color: var(--color-primary);
+  }
+
+  .service-post-card p {
+    flex: 1;
+    color: #697386;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  .service-post-link {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    border-bottom: 3px solid var(--color-primary-lighter);
+    color: var(--color-primary);
+    font-size: 0.86rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 18px;
+  }
+
+  .service-post-link:hover {
+    color: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+  }
+
+  .neighborhood-cta {
+    padding: 76px 0;
+    background: var(--color-primary-surface);
+  }
+
+  .cta-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: center;
+    border-radius: 8px;
+    background: linear-gradient(120deg, var(--color-primary-medium), var(--color-primary-light));
+    padding: 34px;
+    box-shadow: 0 22px 55px rgba(var(--color-primary-rgb), 0.22);
+  }
+
+  .cta-box .section-kicker {
+    color: var(--color-primary-lighter);
+    margin-bottom: 10px;
+  }
+
+  .cta-box h2 {
+    font-family: var(--font-heading);
+    color: #fff;
+    font-size: 2.15rem;
+    line-height: 1.12;
+    letter-spacing: 0;
+    margin-bottom: 8px;
+  }
+
+  .cta-box p {
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.65;
+  }
+
+  .btn-dark {
+    background: #fff;
+    color: var(--color-primary);
+    white-space: nowrap;
+  }
+
+  .btn-dark:hover {
+    background: var(--color-primary-surface);
+    color: var(--color-primary-medium);
+  }
+
+  @media (max-width: 900px) {
+    .content-grid,
+    .cta-box {
+      grid-template-columns: 1fr;
+    }
+
+    .service-posts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .info-panel {
+      position: static;
+    }
+
+    .btn-dark {
+      width: fit-content;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .neighborhood-hero {
+      min-height: 470px;
+      padding: calc(var(--navbar-height) + 44px) 0 60px;
+    }
+
+    .neighborhood-hero h1 {
+      font-size: 2.35rem;
+    }
+
+    .neighborhood-hero p,
+    .content-copy p {
+      font-size: 1rem;
+    }
+
+    .neighborhood-content,
+    .service-posts-section,
+    .neighborhood-cta {
+      padding: 64px 0;
+    }
+
+    .content-copy h2,
+    .cta-box h2 {
+      font-size: 2rem;
+    }
+
+    .hero-actions,
+    .btn-primary,
+    .btn-secondary,
+    .btn-dark {
+      width: 100%;
+    }
+
+    .service-posts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-box,
+    .service-post-copy,
+    .info-panel {
+      padding: 24px;
+    }
+  }
+</style>

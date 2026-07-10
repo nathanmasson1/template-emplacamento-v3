@@ -1,0 +1,14 @@
+---
+export const prerender = false;
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import WhatsAppLeadsPanel from '../../plugins/whatsapp-leads/WhatsAppLeadsPanel';
+---
+
+<AdminLayout title="WhatsApp Leads" activeSection="whatsapp-leads">
+  <a href="/admin/plugins" class="mb-3 inline-flex text-sm font-bold text-violet-700 hover:text-violet-800">← Voltar para plugins</a>
+  <div class="mb-8">
+    <h1 class="text-2xl font-bold text-slate-900">WhatsApp Leads</h1>
+    <p class="text-slate-500 mt-1">Ative o modal antes do WhatsApp e acompanhe os telefones capturados.</p>
+  </div>
+  <WhatsAppLeadsPanel client:load />
+</AdminLayout>
