@@ -35,7 +35,7 @@
     "seo": {
         "enabled": true,
         "orgName": "Placas RP",
-        "orgLogo": "/uploads/placas-rp-logo",
+        "orgLogo": "/uploads/placas-rp-logo.svg",
         "sameAs": [],
         "businessSchemaType": "LocalBusiness",
         "businessSchemaCustomType": "",

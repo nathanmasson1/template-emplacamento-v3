@@ -218,7 +218,7 @@ export default function SettingsSEO() {
           {[
             { label: 'Article Schema', desc: 'Dados do artigo, autor e editor', val: articleSchema, set: setArticleSchema },
             { label: 'BreadcrumbList Schema', desc: 'Trilha de navegação (Home > Categoria > Post)', val: breadcrumbSchema, set: setBreadcrumbSchema },
-            { label: 'WebSite Schema', desc: 'Dados do site com SearchAction', val: websiteSchema, set: setWebsiteSchema },
+            { label: 'WebSite Schema', desc: 'Dados gerais do site', val: websiteSchema, set: setWebsiteSchema },
           ].map(({ label, desc, val, set }) => (
             <label key={label} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 cursor-pointer hover:bg-violet-50 transition-colors">
               <div>

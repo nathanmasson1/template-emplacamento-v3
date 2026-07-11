@@ -4,6 +4,7 @@ export const prerender = false;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { readData } from '../lib/readData';
 import { getBusinessSchemaType } from '../lib/businessSchema';
+import { buildSiteUrl } from '../lib/siteUrl';
 import { buildWhatsappHref, normalizeBrazilWhatsappNumber } from '../lib/whatsapp';
 import {
   getNeighborhoodPageContent,
@@ -95,6 +96,14 @@ function getLocalServiceLabel(...values: any[]) {
   return 'Servicos';
 }
 
+function formatInternationalBrazilPhone(digits: string, fallback: string) {
+  const cleanDigits = String(digits || '').replace(/\D/g, '');
+  const match = cleanDigits.match(/^55(\d{2})(\d{4,5})(\d{4})$/);
+  if (match) return `+55 ${match[1]} ${match[2]}-${match[3]}`;
+  if (cleanDigits) return `+${cleanDigits}`;
+  return fallback;
+}
+
 if (requestedService) {
   return Astro.rewrite(`/_service/${requestedService.slug}`);
 }
@@ -138,6 +147,12 @@ const pageContent = getNeighborhoodPageContent(neighborhood, config, city, regio
 const heroButtonHref = whatsappHref;
 const title = pageContent.title;
 const description = pageContent.description;
+const pageUrl = buildSiteUrl(neighborhood.url);
+const providerUrl = buildSiteUrl('/');
+const orgLogo = pluginsConfig.seo?.orgLogo || site.logo || '';
+const orgLogoUrl = orgLogo ? buildSiteUrl(orgLogo) : '';
+const socialImageUrl = socialImage ? buildSiteUrl(socialImage) : '';
+const schemaPhone = formatInternationalBrazilPhone(phoneDigits, phoneDisplay);
 const mainContentHtml = composeMainContentHtml(
   pageContent.mainContent,
   pageContent.contentTitle || `${serviceLabel} no bairro ${neighborhood.name}`,
@@ -151,10 +166,15 @@ const serviceSchema = {
   '@type': 'Service',
   name: title,
   description,
+  url: pageUrl,
+  ...(socialImageUrl ? { image: socialImageUrl } : {}),
   provider: {
     '@type': businessSchemaType,
     name: site.name || 'Placas RP',
-    telephone: phoneDisplay,
+    url: providerUrl,
+    telephone: schemaPhone,
+    ...(orgLogoUrl ? { logo: { '@type': 'ImageObject', url: orgLogoUrl } } : {}),
+    ...(socialImageUrl ? { image: socialImageUrl } : {}),
     address: {
       '@type': 'PostalAddress',
       addressLocality: city,
@@ -164,7 +184,7 @@ const serviceSchema = {
   },
   areaServed: {
     '@type': 'Place',
-    name: neighborhood.name,
+    name: `${neighborhood.name}, ${city} - ${region}`,
   },
   serviceType: serviceLabel,
 };
