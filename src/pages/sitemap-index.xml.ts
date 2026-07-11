@@ -1,8 +1,8 @@
 import type { APIContext } from 'astro';
-import { escapeXml, getConfiguredSiteUrl } from '../lib/sitemap';
+import { escapeXml, getSitemapSiteUrl } from '../lib/sitemap';
 
 export async function GET(context: APIContext) {
-  const siteUrl = getConfiguredSiteUrl(context.site);
+  const siteUrl = getSitemapSiteUrl(context.site, context.url);
   const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

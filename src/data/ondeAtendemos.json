@@ -55,6 +55,118 @@
       {
         "name": "Bonfim Paulista",
         "description": "Disponibilidade para atendimento em Bonfim Paulista mediante confirmação prévia."
+      },
+      {
+        "name": "Planalto Verde",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Planalto Verde, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Heitor Rigon",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Heitor Rigon, Ribeirão Preto."
+      },
+      {
+        "name": "Alto do Ipiranga",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Alto do Ipiranga, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Nova Aliança",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Nova Aliança, Ribeirão Preto."
+      },
+      {
+        "name": "Ribeirão Verde",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Ribeirão Verde, Ribeirão Preto."
+      },
+      {
+        "name": "Parque São Sebastião",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Parque São Sebastião, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Jandaia",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Jandaia, Ribeirão Preto."
+      },
+      {
+        "name": "Simioni",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Simioni, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Progresso",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Progresso, Ribeirão Preto."
+      },
+      {
+        "name": "Galo Bravo",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Galo Bravo, Ribeirão Preto."
+      },
+      {
+        "name": "Vila Virgínia",
+        "description": "Atendimento para placas veiculares padrão Mercosul na Vila Virgínia, Ribeirão Preto."
+      },
+      {
+        "name": "Parque Ribeirão",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Parque Ribeirão, Ribeirão Preto."
+      },
+      {
+        "name": "Bonacorsi",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Bonacorsi, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Anhanguera",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Anhanguera, Ribeirão Preto."
+      },
+      {
+        "name": "Monte Alegre",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Monte Alegre, Ribeirão Preto."
+      },
+      {
+        "name": "Região da Fiusa",
+        "description": "Atendimento para placas veiculares padrão Mercosul na Região da Fiusa, Ribeirão Preto."
+      },
+      {
+        "name": "Parque Ribeirão Preto",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Parque Ribeirão Preto, Ribeirão Preto."
+      },
+      {
+        "name": "Lagoinha",
+        "description": "Atendimento para placas veiculares padrão Mercosul na Lagoinha, Ribeirão Preto."
+      },
+      {
+        "name": "City Ribeirão",
+        "description": "Atendimento para placas veiculares padrão Mercosul na City Ribeirão, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Aeroporto",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Aeroporto, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Independência",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Independência, Ribeirão Preto."
+      },
+      {
+        "name": "Vila Seixas",
+        "description": "Atendimento para placas veiculares padrão Mercosul na Vila Seixas, Ribeirão Preto."
+      },
+      {
+        "name": "Região do Boulevard",
+        "description": "Atendimento para placas veiculares padrão Mercosul na Região do Boulevard, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Recreio",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Recreio, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Canadá",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Canadá, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim São Luiz",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim São Luiz, Ribeirão Preto."
+      },
+      {
+        "name": "Parque Industrial",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Parque Industrial, Ribeirão Preto."
+      },
+      {
+        "name": "Jardim Salgado Filho",
+        "description": "Atendimento para placas veiculares padrão Mercosul no Jardim Salgado Filho, Ribeirão Preto."
       }
     ]
   },

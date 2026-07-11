@@ -1,0 +1,369 @@
+---
+export const prerender = false;
+
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { readData } from '../../lib/readData';
+import { authorUrl, getAuthorSocialLinks, normalizeAuthorRef, postMatchesAuthor } from '../../lib/authors';
+import { isPostPublic } from '../../lib/postVisibility';
+
+const { id = '' } = Astro.params;
+const authorsData = readData('authors.json', []);
+const authors = Array.isArray(authorsData) ? authorsData : [];
+const requestedAuthor = normalizeAuthorRef(id);
+const author = authors.find((item: any) =>
+  [item.id, item.name].map(normalizeAuthorRef).filter(Boolean).includes(requestedAuthor)
+);
+
+if (!author) {
+  return Astro.redirect('/blog/');
+}
+
+const authorName = author.name || 'Autor';
+const authorRole = author.role || 'Autor';
+const authorBio = author.bio || `Conteúdos publicados por ${authorName} no blog da Placas RP.`;
+const authorInitial = authorName.trim().charAt(0).toUpperCase() || 'A';
+const socialLinks = getAuthorSocialLinks(author);
+const posts = (await getCollection('blog', ({ data }) =>
+  isPostPublic(data) && postMatchesAuthor(data.author, author)
+)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const postCountLabel = posts.length === 1 ? 'Artigo publicado' : 'Artigos publicados';
+const canonicalURL = authorUrl(author);
+const pageTitle = `${authorName} - Autor`;
+const pageDescription = author.bio || `Veja os posts publicados por ${authorName} no blog da Placas RP.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  image="/images/placas-rp-hero.png"
+  canonicalURL={canonicalURL}
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Blog', url: '/blog/' },
+    { name: authorName, url: canonicalURL },
+  ]}
+>
+  <section class="author-hero">
+    <div class="container author-hero-inner">
+      <div class="author-profile">
+        <div class="author-avatar">
+          {author.avatar ? (
+            <img src={author.avatar} alt={`Foto de ${authorName}`} />
+          ) : (
+            <span>{authorInitial}</span>
+          )}
+        </div>
+
+        <div class="author-summary">
+          <a class="author-back-link" href="/blog/">Blog</a>
+          <span class="author-kicker">Autor</span>
+          <h1>{authorName}</h1>
+          <p class="author-role">{authorRole}</p>
+          <p class="author-bio">{authorBio}</p>
+          {socialLinks.length > 0 && (
+            <div class="author-social-links" aria-label={`Redes sociais de ${authorName}`}>
+              {socialLinks.map((link) => (
+                <a href={link.href} target="_blank" rel="nofollow noopener noreferrer">
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div class="author-stat">
+        <strong>{posts.length}</strong>
+        <span>{postCountLabel}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="author-posts-section">
+    <div class="container">
+      <div class="author-posts-heading">
+        <span>Publicações</span>
+        <h2>Posts de {authorName}</h2>
+      </div>
+
+      {posts.length > 0 ? (
+        <div class="posts-grid">
+          {posts.map((post) => (
+            <PostCard
+              title={post.data.title}
+              description={post.data.description}
+              pubDate={post.data.pubDate}
+              image={post.data.image}
+              imageAlt={post.data.imageAlt}
+              category={post.data.category}
+              slug={post.id}
+              rating={post.data.rating}
+              badge={post.data.badge}
+              priceRange={post.data.priceRange}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <h2>Nenhum post publicado ainda</h2>
+          <p>Quando houver artigos publicados por {authorName}, eles aparecerão aqui automaticamente.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .author-hero {
+    padding: calc(var(--navbar-height) + 60px) 0 78px;
+    background:
+      linear-gradient(120deg, rgba(var(--color-primary-rgb), 0.96), rgba(var(--color-dark-rgb), 0.9)),
+      var(--color-bg-dark);
+    color: #fff;
+  }
+
+  .author-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    align-items: center;
+    gap: 42px;
+  }
+
+  .author-profile {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    min-width: 0;
+  }
+
+  .author-avatar {
+    width: 150px;
+    height: 150px;
+    flex: 0 0 150px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.22);
+  }
+
+  .author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .author-avatar span {
+    color: #fff;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .author-summary {
+    min-width: 0;
+    max-width: 760px;
+  }
+
+  .author-back-link {
+    display: inline-flex;
+    color: #d7ebff;
+    font-size: .8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .author-back-link:hover {
+    color: #fff;
+  }
+
+  .author-kicker {
+    display: block;
+    color: var(--color-accent-light);
+    font-size: .78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .author-summary h1 {
+    color: #fff;
+    font-size: clamp(2.65rem, 5vw, 4.2rem);
+    line-height: 1.04;
+    margin-bottom: 14px;
+  }
+
+  .author-role {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: .94rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .author-bio {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.08rem;
+    line-height: 1.72;
+    max-width: 690px;
+  }
+
+  .author-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .author-social-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 0 14px;
+    font-size: .78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+
+  .author-social-links a:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.34);
+  }
+
+  .author-stat {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+  }
+
+  .author-stat strong,
+  .author-stat span {
+    display: block;
+  }
+
+  .author-stat strong {
+    color: #fff;
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .author-stat span {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: .82rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.35;
+  }
+
+  .author-posts-section {
+    padding: 82px 0 100px;
+    background: #f5f7fa;
+  }
+
+  .author-posts-heading {
+    margin-bottom: 28px;
+  }
+
+  .author-posts-heading span {
+    display: block;
+    color: var(--color-primary-light);
+    font-size: .78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .author-posts-heading h2 {
+    color: #152033;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    line-height: 1.08;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .empty-state {
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #e4e8ef;
+    padding: 42px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(16, 37, 66, 0.08);
+  }
+
+  .empty-state h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .empty-state p {
+    color: #687286;
+  }
+
+  @media (max-width: 1024px) {
+    .author-hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .author-stat {
+      width: fit-content;
+      min-width: 210px;
+    }
+
+    .posts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .author-hero {
+      padding: calc(var(--navbar-height) + 42px) 0 56px;
+    }
+
+    .author-profile {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .author-avatar {
+      width: 118px;
+      height: 118px;
+      flex-basis: 118px;
+    }
+
+    .author-avatar span {
+      font-size: 3rem;
+    }
+
+    .author-summary h1 {
+      font-size: 2.45rem;
+    }
+
+    .author-posts-section {
+      padding: 62px 0 84px;
+    }
+
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

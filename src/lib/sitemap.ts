@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { getConfiguredSiteUrl } from './siteUrl';
 import { postUrl } from './blogRoutes';
+import { authorUrl, getAuthorSlug, type AuthorProfile } from './authors';
 import { getNeighborhoodPages, getNeighborhoodPagesConfig } from './neighborhoodPages';
 import { isPostPublic } from './postVisibility';
 import { readData } from './readData';
@@ -36,6 +37,15 @@ const staticRoutes: SitemapUrl[] = [
 
 export { getConfiguredSiteUrl };
 
+export function getSitemapSiteUrl(fallback?: string | URL | null, requestUrl?: URL) {
+  const requestOrigin = requestUrl?.origin || '';
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(requestOrigin)) {
+    return requestOrigin.replace(/\/+$/, '');
+  }
+
+  return getConfiguredSiteUrl(fallback);
+}
+
 export function escapeXml(value: string) {
   return value
     .replace(/&/g, '&amp;')
@@ -62,6 +72,16 @@ export async function getSitemapUrls(siteUrl: string): Promise<SitemapUrl[]> {
     changefreq: 'monthly',
     priority: '0.7',
   })));
+
+  const authorsData = readData<AuthorProfile[]>('authors.json', []);
+  const authors = Array.isArray(authorsData) ? authorsData : [];
+  urls.push(...authors
+    .filter((author) => getAuthorSlug(author))
+    .map((author) => ({
+      loc: `${siteUrl}${authorUrl(author)}`,
+      changefreq: 'monthly',
+      priority: '0.5',
+    })));
 
   const servicesData = readData<ServicesData>('servicos.json', {});
   const serviceItems = Array.isArray(servicesData.services?.items) ? servicesData.services.items : [];

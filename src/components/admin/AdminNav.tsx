@@ -2,7 +2,7 @@ import React from 'react';
 import {
     LayoutDashboard, FileText, Tag, Users, Home, Info, Phone,
     Shield, Settings, LogOut, ChevronRight, ExternalLink, Navigation,
-    Sparkles, Layout, MapPin, Wrench, MessageCircle,
+    Sparkles, Layout, MapPin, Wrench,
 } from 'lucide-react';
 
 interface NavItem {
@@ -32,8 +32,6 @@ const pageItems: NavItem[] = [
 
 const pluginItems: NavItem[] = [
     { label: 'Plugins', href: '/admin/plugins', icon: Sparkles, section: 'plugins' },
-    { label: 'Google Tag', href: '/admin/google-tag', icon: Tag, section: 'google-tag' },
-    { label: 'WhatsApp Leads', href: '/admin/whatsapp-leads', icon: MessageCircle, section: 'whatsapp-leads' },
 ];
 
 interface AdminNavProps {

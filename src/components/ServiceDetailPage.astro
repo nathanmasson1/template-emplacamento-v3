@@ -219,7 +219,7 @@ const customSchemaJsonLd = serializeJsonLd(detail.schemaJsonLd);
 </section>
 
 <aside class="container service-menu">
-  <h2>Menu de serviços</h2>
+  <h2>Nossos Serviços</h2>
   <nav>
     {activeServices.map((item) => (
       <a class:list={{ active: item.slug === service.slug }} href={`/${item.slug}`}>{item.title}</a>
@@ -279,7 +279,7 @@ const customSchemaJsonLd = serializeJsonLd(detail.schemaJsonLd);
   .service-detail-body { position: relative; }
   .content-section { padding: 76px 0 86px; }
   .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 72px; align-items: start; max-width: 1240px; }
-  .service-content { max-width: 850px; color: #535d69; }
+  .service-content { min-width: 0; max-width: 850px; color: #535d69; }
   .service-content > :global(.service-content-title) {
     color: #202a36;
     font-size: clamp(2rem, 3vw, 2.65rem);
@@ -333,6 +333,67 @@ const customSchemaJsonLd = serializeJsonLd(detail.schemaJsonLd);
   :global(.service-rich-text a) { color: var(--color-primary); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
   :global(.service-rich-text strong),
   :global(.service-rich-text b) { color: #303945; font-weight: 800; }
+  :global(.service-rich-text) {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-color: rgba(var(--color-primary-rgb), .42) #edf2f7;
+  }
+  :global(.service-rich-text table) {
+    width: 100% !important;
+    min-width: 640px;
+    margin: 28px 0 36px;
+    border: 1px solid #dbe4ef !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    color: #42505f;
+    box-shadow: 0 14px 34px rgba(24, 34, 45, .08);
+  }
+  :global(.service-rich-text table caption) {
+    padding: 0 0 10px;
+    color: #5d6773;
+    font-size: .86rem;
+    font-weight: 800;
+    text-align: left;
+  }
+  :global(.service-rich-text table th),
+  :global(.service-rich-text table td) {
+    border: 0 !important;
+    border-right: 1px solid #e4ebf3 !important;
+    border-bottom: 1px solid #e4ebf3 !important;
+    padding: 14px 16px !important;
+    font-size: .94rem;
+    line-height: 1.55;
+    text-align: left;
+    vertical-align: top;
+  }
+  :global(.service-rich-text table th:last-child),
+  :global(.service-rich-text table td:last-child) {
+    border-right: 0 !important;
+  }
+  :global(.service-rich-text table tr:last-child td) {
+    border-bottom: 0 !important;
+  }
+  :global(.service-rich-text table thead th) {
+    background: linear-gradient(180deg, var(--color-primary), var(--color-primary-medium));
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 900;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+  }
+  :global(.service-rich-text table tbody tr:nth-child(even) td) {
+    background: #f7fafc;
+  }
+  :global(.service-rich-text table tbody tr:hover td) {
+    background: #eef6ff;
+  }
+  :global(.service-rich-text table td strong),
+  :global(.service-rich-text table td b) {
+    color: #263445;
+  }
   .service-menu {
     width: 270px;
     background: #f2f3f5;

@@ -1,7 +1,49 @@
 import React, { useState, useEffect } from 'react';
-import { Save, AlertCircle, Loader2, Plus, Trash2, UserPlus, Image as ImageIcon, Users, X, Edit2 } from 'lucide-react';
+import { Save, AlertCircle, Loader2, Plus, Trash2, UserPlus, Image as ImageIcon, Users, X, Edit2, ExternalLink, Link as LinkIcon } from 'lucide-react';
 import { triggerToast } from './CmsToaster';
 import { githubApi } from '../../lib/adminApi';
+import { authorUrl, normalizeAuthorRef } from '../../lib/authors';
+
+const socialFields = [
+    { key: 'website', label: 'Site', placeholder: 'https://seudominio.com.br' },
+    { key: 'instagram', label: 'Instagram', placeholder: 'https://instagram.com/seuperfil' },
+    { key: 'facebook', label: 'Facebook', placeholder: 'https://facebook.com/seuperfil' },
+    { key: 'linkedin', label: 'LinkedIn', placeholder: 'https://linkedin.com/in/seuperfil' },
+    { key: 'twitter', label: 'X / Twitter', placeholder: 'https://x.com/seuperfil' },
+    { key: 'youtube', label: 'YouTube', placeholder: 'https://youtube.com/@seucanal' },
+    { key: 'tiktok', label: 'TikTok', placeholder: 'https://tiktok.com/@seuperfil' },
+];
+
+const emptySocial = socialFields.reduce((acc, field) => ({ ...acc, [field.key]: '' }), {} as Record<string, string>);
+
+function withAuthorDefaults(author: any = {}) {
+    return {
+        id: normalizeAuthorRef(author.id || author.name || ''),
+        name: author.name || '',
+        role: author.role || '',
+        avatar: author.avatar || '',
+        bio: author.bio || '',
+        ...author,
+        social: { ...emptySocial, ...(author.social || {}) },
+    };
+}
+
+function cleanSocial(social: Record<string, string> = {}) {
+    return Object.fromEntries(
+        socialFields
+            .map(field => [field.key, String(social[field.key] || '').trim()])
+            .filter(([, value]) => value)
+    );
+}
+
+function sanitizeAuthorForSave(author: any) {
+    const next = withAuthorDefaults(author);
+    next.id = normalizeAuthorRef(next.id || next.name);
+    const social = cleanSocial(next.social);
+    if (Object.keys(social).length > 0) next.social = social;
+    else delete next.social;
+    return next;
+}
 
 export default function AuthorsEditor() {
     const [authors, setAuthors] = useState<any[]>([]);
@@ -17,7 +59,7 @@ export default function AuthorsEditor() {
         githubApi('read', 'src/data/authors.json')
             .then(data => {
                 const parsed = JSON.parse(data?.content || "{}");
-                setAuthors(Array.isArray(parsed) ? parsed : []);
+                setAuthors(Array.isArray(parsed) ? parsed.map(withAuthorDefaults) : []);
                 setFileSha(data.sha);
             })
             .catch(err => {
@@ -31,8 +73,9 @@ export default function AuthorsEditor() {
         setSaving(true); setError('');
         triggerToast('Sincronizando arquivo de autores...', 'progress', 20);
         try {
+            const cleanList = list.map(sanitizeAuthorForSave);
             const data = await githubApi('write', 'src/data/authors.json', {
-                content: JSON.stringify(list, null, 2),
+                content: JSON.stringify(cleanList, null, 2),
                 sha: fileSha || undefined,
                 message: 'CMS: Update authors.json'
             });
@@ -54,11 +97,48 @@ export default function AuthorsEditor() {
         reader.readAsDataURL(file);
     };
 
+    const openNewAuthor = () => {
+        setTempAuthor(withAuthorDefaults());
+        setEditingIndex(null);
+        setIsModalOpen(true);
+    };
+
+    const openEditAuthor = (author: any, index: number) => {
+        setTempAuthor(withAuthorDefaults(author));
+        setEditingIndex(index);
+        setIsModalOpen(true);
+    };
+
+    const updateAuthorName = (name: string) => {
+        const oldAutoSlug = !tempAuthor.id || normalizeAuthorRef(tempAuthor.id) === normalizeAuthorRef(tempAuthor.name);
+        setTempAuthor({
+            ...tempAuthor,
+            name,
+            id: oldAutoSlug ? normalizeAuthorRef(name) : tempAuthor.id,
+        });
+    };
+
+    const updateSocial = (key: string, value: string) => {
+        setTempAuthor({
+            ...tempAuthor,
+            social: {
+                ...(tempAuthor.social || {}),
+                [key]: value,
+            },
+        });
+    };
+
     const saveModalAuthor = async () => {
         if (!tempAuthor?.name?.trim()) { alert('O nome do autor é obrigatório!'); return; }
+        const nextAuthor = sanitizeAuthorForSave(tempAuthor);
+        if (!nextAuthor.id) { alert('A URL permanente do autor é obrigatória!'); return; }
+        const duplicate = authors.some((author, index) =>
+            index !== editingIndex && normalizeAuthorRef(author.id || author.name) === nextAuthor.id
+        );
+        if (duplicate) { alert('Essa URL permanente ja esta sendo usada por outro autor.'); return; }
         const arr = [...authors];
-        if (editingIndex === null) arr.unshift(tempAuthor);
-        else arr[editingIndex] = tempAuthor;
+        if (editingIndex === null) arr.unshift(nextAuthor);
+        else arr[editingIndex] = nextAuthor;
         setAuthors(arr);
         setIsModalOpen(false);
         setTempAuthor(null);
@@ -93,7 +173,7 @@ export default function AuthorsEditor() {
                 </div>
                 <div className="flex items-center gap-3 w-full sm:w-auto">
                     {saving && <div className="flex items-center gap-2 text-amber-600 bg-slate-50 px-4 py-2 rounded-lg text-sm font-bold mr-2"><Loader2 className="w-4 h-4 animate-spin" /> Sincronizando...</div>}
-                    <button onClick={() => { setTempAuthor({ id: `author-${Date.now()}`, name: '', role: '', avatar: '', bio: '' }); setEditingIndex(null); setIsModalOpen(true); }} disabled={saving}
+                    <button onClick={openNewAuthor} disabled={saving}
                         className="w-full sm:w-auto bg-slate-500 hover:bg-amber-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 hover:-translate-y-0.5 transition-all">
                         <UserPlus className="w-5 h-5" /> Adicionar Perfil
                     </button>
@@ -107,7 +187,7 @@ export default function AuthorsEditor() {
                     <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center text-slate-300 mb-4 shadow-sm"><Users className="w-10 h-10" /></div>
                     <h3 className="text-xl font-bold text-slate-700 mb-2">Sua equipe está vazia!</h3>
                     <p className="text-slate-500 max-w-sm mx-auto mb-6">Adicione membros da equipe para que eles possam assinar os artigos do blog.</p>
-                    <button onClick={() => { setTempAuthor({ id: `author-${Date.now()}`, name: '', role: '', avatar: '', bio: '' }); setEditingIndex(null); setIsModalOpen(true); }}
+                    <button onClick={openNewAuthor}
                         className="bg-slate-500 text-white font-bold px-8 py-3 rounded-xl shadow-md hover:bg-amber-600 transition-colors inline-flex items-center gap-2">
                         <Plus className="w-5 h-5" /> Adicionar Primeiro Autor
                     </button>
@@ -135,13 +215,18 @@ export default function AuthorsEditor() {
                                         <td className="py-4 px-6 align-middle">
                                             <p className="font-bold text-slate-800 text-sm mb-1">{author.name || 'Sem nome'}</p>
                                             <p className="text-xs font-bold text-amber-600">{author.role || 'Sem cargo'}</p>
+                                            <p className="mt-1 text-[11px] font-mono text-slate-400">/autores/{normalizeAuthorRef(author.id || author.name)}/</p>
                                         </td>
                                         <td className="py-4 px-6 align-middle">
                                             <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed">{author.bio || 'Sem biografia cadastrada...'}</p>
                                         </td>
                                         <td className="py-4 px-6 align-middle text-right">
                                             <div className="flex items-center justify-end gap-2">
-                                                <button onClick={() => { setTempAuthor({ ...author }); setEditingIndex(idx); setIsModalOpen(true); }}
+                                                <a href={authorUrl(author)} target="_blank" rel="noopener noreferrer" title="Ver página pública"
+                                                    className="w-8 h-8 bg-slate-100 text-slate-500 rounded-lg inline-flex items-center justify-center hover:bg-slate-200 hover:text-slate-800 transition-colors">
+                                                    <ExternalLink className="w-4 h-4" />
+                                                </a>
+                                                <button onClick={() => openEditAuthor(author, idx)}
                                                     className="w-8 h-8 bg-slate-100 text-slate-500 rounded-lg inline-flex items-center justify-center hover:bg-slate-200 hover:text-slate-800 transition-colors">
                                                     <Edit2 className="w-4 h-4" />
                                                 </button>
@@ -161,7 +246,7 @@ export default function AuthorsEditor() {
 
             {isModalOpen && tempAuthor && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col">
+                    <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col">
                         <div className="flex items-center justify-between p-6 border-b border-slate-100 bg-slate-50/50">
                             <h3 className="text-lg font-bold text-slate-800">{editingIndex !== null ? 'Editar Autor' : 'Novo Autor'}</h3>
                             <button onClick={() => setIsModalOpen(false)} className="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full flex items-center justify-center"><X className="w-4 h-4" /></button>
@@ -190,14 +275,45 @@ export default function AuthorsEditor() {
                                 ].map(f => (
                                     <div key={f.key}>
                                         <label className="block text-xs font-black text-slate-400 mb-1 uppercase tracking-widest text-center">{f.label}</label>
-                                        <input type={f.type} placeholder={f.placeholder} value={tempAuthor[f.key] || ''} onChange={e => setTempAuthor({ ...tempAuthor, [f.key]: e.target.value })}
+                                        <input type={f.type} placeholder={f.placeholder} value={tempAuthor[f.key] || ''} onChange={e => f.key === 'name' ? updateAuthorName(e.target.value) : setTempAuthor({ ...tempAuthor, [f.key]: e.target.value })}
                                             className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-bold text-center" />
                                     </div>
                                 ))}
                                 <div>
+                                    <label className="block text-xs font-black text-slate-400 mb-1 uppercase tracking-widest text-center">URL Permanente</label>
+                                    <div className="flex overflow-hidden rounded-xl border border-slate-200 bg-slate-50 focus-within:ring-2 focus-within:ring-amber-500">
+                                        <span className="hidden sm:inline-flex items-center border-r border-slate-200 px-3 text-xs font-bold text-slate-400">/autores/</span>
+                                        <input type="text" placeholder="jose-alberto" value={tempAuthor.id || ''} onChange={e => setTempAuthor({ ...tempAuthor, id: normalizeAuthorRef(e.target.value) })}
+                                            className="min-w-0 flex-1 bg-transparent px-4 py-3 text-center font-mono text-sm font-bold text-slate-900 focus:outline-none" />
+                                        <span className="hidden sm:inline-flex items-center border-l border-slate-200 px-3 text-xs font-bold text-slate-400">/</span>
+                                    </div>
+                                    <p className="mt-2 flex items-center justify-center gap-1 text-[11px] font-bold text-slate-400">
+                                        <LinkIcon className="h-3 w-3" />
+                                        Pagina publica: {authorUrl(withAuthorDefaults(tempAuthor))}
+                                    </p>
+                                </div>
+                                <div>
                                     <label className="block text-xs font-black text-slate-400 mb-1 uppercase tracking-widest text-center">Resumo Biográfico</label>
                                     <textarea rows={4} placeholder="Escreva sobre as especialidades do autor..." value={tempAuthor.bio || ''} onChange={e => setTempAuthor({ ...tempAuthor, bio: e.target.value })}
                                         className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none text-center leading-relaxed" />
+                                </div>
+                                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                                    <div className="mb-4 flex items-center justify-between gap-3">
+                                        <div>
+                                            <h4 className="text-sm font-black text-slate-700">Redes sociais</h4>
+                                            <p className="text-xs font-medium text-slate-400">Preencha somente as redes que deseja exibir.</p>
+                                        </div>
+                                        <LinkIcon className="h-5 w-5 text-slate-300" />
+                                    </div>
+                                    <div className="grid gap-3 md:grid-cols-2">
+                                        {socialFields.map(field => (
+                                            <div key={field.key}>
+                                                <label className="mb-1 block text-[10px] font-black uppercase tracking-widest text-slate-400">{field.label}</label>
+                                                <input type="url" placeholder={field.placeholder} value={tempAuthor.social?.[field.key] || ''} onChange={e => updateSocial(field.key, e.target.value)}
+                                                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-mono text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </div>

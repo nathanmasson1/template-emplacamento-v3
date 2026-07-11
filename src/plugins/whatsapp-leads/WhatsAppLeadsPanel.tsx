@@ -29,6 +29,7 @@ type ClickEvent = {
 };
 
 type WhatsAppLeadMode = 'modal' | 'direct-track' | 'disabled';
+type LeadPeriodDays = 7 | 30 | 90;
 
 type PluginConfig = {
   enabled: boolean;
@@ -66,6 +67,12 @@ const modeOptions: Array<{ value: WhatsAppLeadMode; title: string; description: 
   },
 ];
 
+const periodOptions: Array<{ value: LeadPeriodDays; label: string }> = [
+  { value: 7, label: '7 dias' },
+  { value: 30, label: '30 dias' },
+  { value: 90, label: '90 dias' },
+];
+
 function normalizeMode(rawMode: unknown, enabled: unknown): WhatsAppLeadMode {
   if (rawMode === 'modal' || rawMode === 'direct-track' || rawMode === 'disabled') return rawMode;
   return enabled === false ? 'disabled' : 'modal';
@@ -78,6 +85,7 @@ export default function WhatsAppLeadsPanel() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [clicks, setClicks] = useState<ClickEvent[]>([]);
   const [search, setSearch] = useState('');
+  const [periodDays, setPeriodDays] = useState<LeadPeriodDays>(7);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [clearing, setClearing] = useState(false);
@@ -109,14 +117,18 @@ export default function WhatsAppLeadsPanel() {
       .finally(() => setLoading(false));
   }, []);
 
+  const periodLeads = useMemo(() => (
+    leads.filter(lead => isWithinLastDays(lead.capturedAt, periodDays))
+  ), [leads, periodDays]);
+
   const filteredLeads = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return leads;
-    return leads.filter((lead) =>
+    if (!q) return periodLeads;
+    return periodLeads.filter((lead) =>
       [lead.phone, lead.phoneDigits, lead.pageTitle, lead.pageUrl, lead.sourceText]
         .some(value => String(value || '').toLowerCase().includes(q))
     );
-  }, [leads, search]);
+  }, [periodLeads, search]);
 
   const trackedClicks = useMemo(() => {
     const submitEvents = clicks.filter(click => click.eventType === 'modal_submit_click');
@@ -143,6 +155,10 @@ export default function WhatsAppLeadsPanel() {
           : click;
       });
   }, [clicks]);
+
+  const periodTrackedClicks = useMemo(() => (
+    trackedClicks.filter(click => isWithinLastDays(click.clickedAt, periodDays))
+  ), [trackedClicks, periodDays]);
 
   function update<K extends keyof PluginConfig>(key: K, value: PluginConfig[K]) {
     setConfig(prev => ({ ...prev, [key]: value }));
@@ -234,11 +250,14 @@ export default function WhatsAppLeadsPanel() {
     }
   }
 
-  const emptyClickCount = trackedClicks.filter(click => !hasValidPhoneDigits(click.phoneDigits || click.phone)).length;
+  const emptyClickCount = periodTrackedClicks.filter(click => !hasValidPhoneDigits(click.phoneDigits || click.phone)).length;
   const inputClass = 'w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all shadow-sm';
   const modalInputClass = `${inputClass} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400 disabled:shadow-none`;
   const labelClass = 'block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ml-1';
   const modalFieldsDisabled = config.mode !== 'modal';
+  const emptyLeadsMessage = leads.length === 0
+    ? 'Nenhum telefone capturado ainda.'
+    : periodLeads.length === 0 ? `Nenhum telefone capturado nos últimos ${periodDays} dias.` : 'Nenhum telefone encontrado para sua busca.';
 
   if (loading) {
     return (
@@ -353,6 +372,26 @@ export default function WhatsAppLeadsPanel() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
+            <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50 p-1 shadow-sm">
+              {periodOptions.map(option => {
+                const active = periodDays === option.value;
+
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => setPeriodDays(option.value)}
+                    className={`min-h-8 rounded-lg px-3 text-xs font-black transition-colors ${
+                      active
+                        ? 'bg-white text-violet-700 shadow-sm'
+                        : 'text-slate-500 hover:text-slate-800'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
             <button
               type="button"
               onClick={exportCsv}
@@ -360,7 +399,7 @@ export default function WhatsAppLeadsPanel() {
               className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition-colors shadow-sm"
             >
               <Download className="w-4 h-4" />
-              Exportar cliques
+              Exportar
             </button>
             <button
               type="button"
@@ -375,8 +414,8 @@ export default function WhatsAppLeadsPanel() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 p-6 border-b border-slate-100 sm:grid-cols-3">
-          <MetricCard label="Cliques registrados" value={trackedClicks.length} tone="violet" />
-          <MetricCard label="Telefones capturados" value={leads.length} tone="emerald" />
+          <MetricCard label="Cliques registrados" value={periodTrackedClicks.length} tone="violet" />
+          <MetricCard label="Telefones capturados" value={periodLeads.length} tone="emerald" />
           <MetricCard label="Sem telefone" value={emptyClickCount} tone="amber" />
         </div>
 
@@ -396,7 +435,7 @@ export default function WhatsAppLeadsPanel() {
           <h3 className="font-bold text-slate-800 mb-3">Telefones capturados</h3>
           {filteredLeads.length === 0 ? (
             <div className="text-center py-10 text-slate-400 border border-dashed border-slate-200 rounded-2xl">
-              <p className="text-sm font-medium">{leads.length === 0 ? 'Nenhum telefone capturado ainda.' : 'Nenhum telefone encontrado para sua busca.'}</p>
+              <p className="text-sm font-medium">{emptyLeadsMessage}</p>
             </div>
           ) : (
             <div className="overflow-x-auto rounded-2xl border border-slate-100">
@@ -469,6 +508,15 @@ function hasValidPhoneDigits(value?: string) {
     digits = digits.slice(2);
   }
   return digits.length >= 10 && digits.length <= 11;
+}
+
+function isWithinLastDays(value: string, days: LeadPeriodDays) {
+  const time = Date.parse(value || '');
+  if (!Number.isFinite(time)) return false;
+
+  const now = Date.now();
+  const startTime = now - days * 24 * 60 * 60 * 1000;
+  return time >= startTime;
 }
 
 function csvCell(value: string) {

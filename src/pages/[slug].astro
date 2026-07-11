@@ -7,6 +7,7 @@ import ServiceDetailPage from '../components/ServiceDetailPage.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { isPostPublic } from '../lib/postVisibility';
 import { readData } from '../lib/readData';
+import { authorUrl, findAuthorProfile, getAuthorSlug } from '../lib/authors';
 
 const { slug } = Astro.params;
 const currentServicePage = readData('servicos.json') || {};
@@ -79,6 +80,7 @@ let Content: any = null;
 let headings: any[] = [];
 let formattedDate = '';
 let authorProfile: any = null;
+let authorProfileUrl = '';
 let relatedPosts: any[] = [];
 let shareLinks: any[] = [];
 let postSocialImage = '/images/placas-rp-hero.png';
@@ -94,13 +96,11 @@ if (post) {
     year: 'numeric',
   });
 
-  const fallbackAuthor = Array.isArray(authors)
-    ? authors.find((author: any) => author.avatar) || authors[0]
-    : null;
+  const authorList = Array.isArray(authors) ? authors : [];
+  const fallbackAuthor = authorList.find((author: any) => author.avatar) || authorList[0];
+  const matchedAuthor = findAuthorProfile(authorList, post.data.author);
 
-  authorProfile = Array.isArray(authors)
-    ? authors.find((author: any) => author.id === post.data.author || author.name === post.data.author) || fallbackAuthor
-    : null;
+  authorProfile = matchedAuthor || fallbackAuthor;
 
   authorProfile = authorProfile || {
     name: post.data.author || 'Placas RP',
@@ -108,6 +108,9 @@ if (post) {
     avatar: '',
     bio: '',
   };
+  authorProfileUrl = authorList.some((author: any) => getAuthorSlug(author) === getAuthorSlug(authorProfile))
+    ? authorUrl(authorProfile)
+    : '';
 
   if (relatedPostsEnabled) {
     const sameCategoryPosts = allBlogPosts
@@ -220,11 +223,17 @@ const serviceImage = service?.image || serviceDetail.heroImage || '/images/placa
               </section>
             )}
 
-            <section class="sidebar-card author-card">
+            <section class={`sidebar-card author-card ${authorProfile.avatar ? 'has-avatar' : ''}`}>
               {authorProfile.avatar && <img src={authorProfile.avatar} alt={`Foto de ${authorProfile.name}`} loading="lazy" />}
-              <div>
+              <div class="author-card-info">
                 <span>Autor</span>
-                <strong>{authorProfile.name}</strong>
+                {authorProfileUrl ? (
+                  <a class="author-name-link" href={authorProfileUrl}>
+                    <strong>{authorProfile.name}</strong>
+                  </a>
+                ) : (
+                  <strong>{authorProfile.name}</strong>
+                )}
                 {authorProfile.role && <small>{authorProfile.role}</small>}
               </div>
               {authorProfile.bio && <p>{authorProfile.bio}</p>}
@@ -313,15 +322,66 @@ const serviceImage = service?.image || serviceDetail.heroImage || '/images/placa
   .toc-card :global(.toc-mobile) { display: none; }
   .toc-card :global(.toc-title) { color: var(--color-primary-medium); font-size: .86rem; font-weight: 900; letter-spacing: 0; margin-bottom: 12px; }
   .toc-card :global(.toc-link) { font-size: .84rem; line-height: 1.35; padding-top: .42rem; padding-bottom: .42rem; }
-  .author-card { text-align: left; }
-  .author-card img { width: 82px; height: 82px; border-radius: 999px; object-fit: cover; border: 3px solid var(--color-primary-surface); margin-bottom: 14px; }
-  .author-card span { display: block; color: var(--color-primary-light); font-size: .72rem; font-weight: 900; text-transform: uppercase; margin-bottom: 4px; }
-  .author-card strong { display: block; color: #17233a; font-size: 1.08rem; line-height: 1.2; }
-  .author-card small { display: block; color: #687286; font-size: .84rem; margin-top: 3px; }
-  .author-card p { color: #5e697b; font-size: .88rem; line-height: 1.58; margin: 14px 0 0; }
+  .author-card {
+    text-align: left;
+  }
+  .author-card.has-avatar {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+  }
+  .author-card img {
+    width: 82px;
+    height: 82px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 3px solid var(--color-primary-surface);
+    box-shadow: 0 10px 24px rgba(16, 37, 66, .12);
+  }
+  .author-card-info {
+    min-width: 0;
+  }
+  .author-card span {
+    display: block;
+    color: var(--color-primary-light);
+    font-size: .72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .author-card strong {
+    display: block;
+    color: #17233a;
+    font-size: 1.08rem;
+    line-height: 1.2;
+  }
+  .author-name-link {
+    display: block;
+    color: inherit;
+  }
+  .author-name-link:hover strong {
+    color: var(--color-primary);
+  }
+  .author-card small {
+    display: block;
+    color: #687286;
+    font-size: .84rem;
+    margin-top: 3px;
+  }
+  .author-card p {
+    grid-column: 1 / -1;
+    color: #5e697b;
+    font-size: .88rem;
+    line-height: 1.58;
+    margin: 2px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid #e6ebf2;
+  }
   .post-main { min-width: 0; }
   .post-content {
     min-width: 0;
+    overflow-x: auto;
     border: 1px solid #e4e8ef;
     border-radius: 8px;
     background: #fff;
@@ -333,11 +393,71 @@ const serviceImage = service?.image || serviceDetail.heroImage || '/images/placa
   }
   .post-content :global(h1:first-child) { display: none; }
   .post-content :global(h2) { color: #152033; font-size: 2rem; line-height: 1.16; margin: 2.1em 0 .65em; }
-  .post-content :global(h3) { color: var(--color-primary-medium); font-size: 1.45rem; line-height: 1.22; margin: 1.75em 0 .6em; }
+  .post-content :global(h3) { color: #152033; font-size: 1.45rem; line-height: 1.22; margin: 1.75em 0 .6em; }
   .post-content :global(p) { margin: 0 0 1.2em; }
   .post-content :global(ul), .post-content :global(ol) { list-style: revert; padding-left: 1.4rem; margin: 0 0 1.2em; }
   .post-content :global(li) { margin-bottom: .45em; }
   .post-content :global(a) { font-weight: 800; border-bottom: 3px solid var(--color-primary); }
+  .post-content :global(table) {
+    width: 100% !important;
+    max-width: 100%;
+    margin: 30px 0 38px;
+    border: 1px solid #dbe4ef !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    table-layout: fixed;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    color: #3d4856;
+    box-shadow: 0 14px 34px rgba(16, 37, 66, .08);
+  }
+  .post-content :global(table caption) {
+    padding: 0 0 10px;
+    color: #5d6773;
+    font-size: .86rem;
+    font-weight: 800;
+    text-align: left;
+  }
+  .post-content :global(table th),
+  .post-content :global(table td) {
+    min-width: 0;
+    border: 0 !important;
+    border-right: 1px solid #e4ebf3 !important;
+    border-bottom: 1px solid #e4ebf3 !important;
+    padding: 14px 16px !important;
+    font-size: .96rem;
+    line-height: 1.55;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .post-content :global(table th:last-child),
+  .post-content :global(table td:last-child) {
+    border-right: 0 !important;
+  }
+  .post-content :global(table tr:last-child td) {
+    border-bottom: 0 !important;
+  }
+  .post-content :global(table thead th),
+  .post-content :global(table tr:first-child th) {
+    background: linear-gradient(180deg, var(--color-primary), var(--color-primary-medium));
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 900;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+  .post-content :global(table tbody tr:nth-child(even) td) {
+    background: #f7fafc;
+  }
+  .post-content :global(table tbody tr:hover td) {
+    background: #eef6ff;
+  }
+  .post-content :global(table td strong),
+  .post-content :global(table td b) {
+    color: #263445;
+  }
   .post-share-section {
     margin-top: 24px;
     border: 1px solid #dce5ef;
@@ -404,12 +524,12 @@ const serviceImage = service?.image || serviceDetail.heroImage || '/images/placa
   .post-related-heading span { display: block; color: var(--color-primary-light); font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0; margin-bottom: 7px; }
   .post-related-heading h2 { color: #152033; font-size: clamp(1.8rem, 3vw, 2.35rem); line-height: 1.08; margin: 0; }
   .post-related-grid { display: grid; gap: 14px; }
-  .post-related-card { display: grid; grid-template-columns: 210px minmax(0, 1fr); overflow: hidden; border-radius: 8px; border: 1px solid #e4e8ef; background: #f8fbff; color: inherit; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .post-related-card { display: grid; grid-template-columns: 230px minmax(0, 1fr); height: 180px; overflow: hidden; border-radius: 8px; border: 1px solid #e4e8ef; background: #f8fbff; color: inherit; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
   .post-related-card:hover { transform: translateY(-3px); border-color: #b8d8f8; box-shadow: 0 16px 36px rgba(16,37,66,.12); }
-  .post-related-card img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; background: #f4f6f8; }
-  .post-related-card div { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 22px; }
+  .post-related-card img { width: 100%; height: 100%; object-fit: cover; background: #f4f6f8; }
+  .post-related-card div { min-width: 0; display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 22px; }
   .post-related-card span { color: var(--color-primary-light); font-size: .72rem; font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
-  .post-related-card strong { color: #17233a; font-size: 1.12rem; line-height: 1.26; }
+  .post-related-card strong { color: #17233a; font-size: 1.12rem; line-height: 1.26; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .post-related-card p { color: #687286; font-size: .9rem; line-height: 1.55; margin: 10px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .post-related-card:hover strong { color: var(--color-primary); }
   @media (max-width: 1080px) {
@@ -426,12 +546,18 @@ const serviceImage = service?.image || serviceDetail.heroImage || '/images/placa
   @media (max-width: 720px) {
     .post-hero { padding: calc(var(--navbar-height) + 46px) 0 56px; }
     .post-hero h1 { font-size: 2.3rem; }
-    .post-content-wrap { padding-top: 54px; }
+    .post-content-wrap { padding: 28px var(--space-lg) 104px; }
+    .toc-card { padding: 12px 16px; }
+    .toc-card :global(.toc-mobile-toggle) { min-height: 38px; padding: 0; font-size: .84rem; }
+    .toc-card :global(.toc-mobile .toc-list) { padding: 8px 0 4px; margin-left: 8px; }
     .post-share-section { margin-top: 20px; padding: 20px; }
     .post-share-buttons { grid-template-columns: 1fr 1fr; }
     .post-related-section { margin-top: 28px; padding: 20px; }
-    .post-related-card { grid-template-columns: 1fr; }
-    .post-related-card img { min-height: 190px; aspect-ratio: 16 / 9; }
+    .post-related-card { grid-template-columns: 1fr; height: 390px; }
+    .post-related-card img { height: 190px; aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 480px) {
+    .post-content-wrap { padding-right: var(--space-md); padding-left: var(--space-md); }
   }
 </style>
 

@@ -1,8 +1,8 @@
 import type { APIContext } from 'astro';
-import { getConfiguredSiteUrl, getSitemapUrls, renderSitemapUrlset } from '../lib/sitemap';
+import { getSitemapSiteUrl, getSitemapUrls, renderSitemapUrlset } from '../lib/sitemap';
 
 export async function GET(context: APIContext) {
-  const siteUrl = getConfiguredSiteUrl(context.site);
+  const siteUrl = getSitemapSiteUrl(context.site, context.url);
   const urls = await getSitemapUrls(siteUrl);
 
   return new Response(renderSitemapUrlset(urls), {
